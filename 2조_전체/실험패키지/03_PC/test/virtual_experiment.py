@@ -12,15 +12,15 @@ def R20(wc): return 200*(1-1.0*(wc-0.5))
 for Rv,lab in ((100,'CAL-100.4'),(1000,'CAL-996')):
     rv=100.4 if Rv==100 else 996
     add('set alphaT 0'); add(f'set R {rv}'); add('set T 20'); add(f'cmd l {lab}'); add('cmd t')
-    add('set clip sine'); add('cmd s'); add('set clip sq'); add('cmd q')
+    add('set clip sine'); add('cmd s')
 # 1) 소금물 (농도↑ → R↓)
 for g,R in ((2,620),(4,330),(8,175)):
-    add(f'set R {R}'); add('set alphaT 0.02'); add(f'cmd l SALT-{g}'); add('cmd t'); add('set clip sine'); add('cmd s'); add(f'set cuf {45270*(1+rng.gauss(0,0.005)):.1f}'); add('cmd c'); add('set clip sq'); add('cmd q')
+    add(f'set R {R}'); add('set alphaT 0.02'); add(f'cmd l SALT-{g}'); add('cmd t'); add('set clip sine'); add('cmd s'); add(f'set cuf {45270*(1+rng.gauss(0,0.005)):.1f}'); add('cmd c')
 add('set cuf 125636'); add('cmd l CU-EMPTY'); add('cmd c')
 # 2) α: 같은 시료를 온도 바꿔 가며
 add('set R 200')
 for T in (12,15,18,21,24,27):
-    add(f'set T {T}'); add(f'cmd l ALPHA-{T}'); add('cmd t'); add('set clip sine'); add('cmd s'); add('set clip sq'); add('cmd q')
+    add(f'set T {T}'); add(f'cmd l ALPHA-{T}'); add('cmd t'); add('set clip sine'); add('cmd s')
 # 3) 본 실험
 truth={}
 for wc in (0.40,0.50,0.60,0.53,0.56,0.59):
@@ -34,7 +34,7 @@ for wc in (0.40,0.50,0.60,0.53,0.56,0.59):
             T=rng.uniform(19,23)
             Rt=Rb*(1+0.001*tmin)                       # 수화 드리프트
             add(f'set R {Rt:.3f}'); add(f'set T {T:.2f}'); add(f'cmd l {lab0}-M{mr}')
-            add('cmd t'); add('set clip sine'); add('cmd s'); add(f'set cuf {45270*(1+rng.gauss(0,0.005)):.1f}'); add('cmd c'); add('set clip sq'); add('cmd q')
+            add('cmd t'); add('set clip sine'); add('cmd s'); add(f'set cuf {45270*(1+rng.gauss(0,0.005)):.1f}'); add('cmd c')
             add(f'set T {T+rng.uniform(-0.2,0.2):.2f}'); add('cmd t')
             if mr==1: add('wait 240000')
 out=subprocess.run([str(HOST)],input='\n'.join(S)+'\n',capture_output=True,text=True).stdout

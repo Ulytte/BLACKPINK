@@ -111,7 +111,7 @@ figcaption{margin-top:6px}
 <style>.dia .cuband{fill:var(--cu)}</style>
 
 <div class="top"><div class="in">
-  <div class="brand">2조 구리 대조 실험<small>비접촉 · 실험 보드 Rev 5.1</small></div>
+  <div class="brand">2조 구리 대조 실험<small>비접촉 · 실험 보드 Rev 5.2</small></div>
   <div class="prog"><span id="progtxt">0 / 0</span><div class="bar"><i id="progbar"></i></div><button id="resetchk" type="button" title="이 기기의 체크 표시를 모두 지움">체크 초기화</button></div>
 </div></div>
 <div class="wrap">
@@ -153,7 +153,7 @@ figcaption{margin-top:6px}
 
 <section id="circuit">
   <h2><span class="st">STEP 1</span>회로 추가 <span class="small">보드 1~9행</span></h2>
-  <p>74HC14 RC 발진기(구성 7과 같은 회로)를 본 보드 왼쪽 빈자리에 더해. 칩 전원은 <b>Arduino D6</b>에서 받아서 <b><code>c</code> 명령으로 잴 때만 켜져</b>. 그래서 사인·사각 측정에 잡음을 주지 않아.</p>
+  <p>74HC14 RC 발진기(구성 7과 같은 회로)를 본 보드 왼쪽 빈자리에 더해. 칩 전원은 <b>Arduino D6</b>에서 받아서 <b><code>c</code> 명령으로 잴 때만 켜져</b>. 그래서 사인 측정에 잡음을 주지 않아.</p>
   <h3>부품</h3>
   <div class="tw"><table><thead><tr><th>부품</th><th>값</th><th>어디서</th></tr></thead><tbody>
     <tr><td>74HC14 (DIP-14)</td><td>1</td><td>구매품</td></tr>
@@ -229,7 +229,7 @@ figcaption{margin-top:6px}
   </ul>
   <h3>B. 본 실험 중 <span class="small">매 회차</span></h3>
   <p><code>s</code> 다음에 <code>c</code> 하나만 추가해:</p>
-  <pre>t  →  s (와셔 집게 E1·E4)  →  c (와셔 집게 그대로)  →  집게 Q1·Q4로  →  q  →  t</pre>
+  <pre>t  →  s (와셔 집게 E1·E4)  →  c (와셔 집게 그대로)  →  t</pre>
   <ul>
     <li>구리 측정 동안 <b>구리 집게선과 손을 건드리지 마.</b> 사람도 용기에서 같은 거리(약 30 cm)에.</li>
     <li>구리 집게선은 짧게, 테이프로 책상에 고정해서 매번 같은 모양으로.</li>
@@ -243,7 +243,7 @@ figcaption{margin-top:6px}
   <h2><span class="st">STEP 4</span>해석·발표</h2>
   <ul>
     <li><b>예상대로라면:</b> "비접촉은 빈 용기와 채운 용기는 구별하지만, 전도도를 3.5배 바꾸거나 W/C를 바꿔도 반응하지 않았다. 벽 정전용량이 신호를 지배하기 때문(경계 주파수 약 160 MHz, 추정). 그래서 접촉식 와셔 전극을 택했다."</li>
-    <li>접촉식(사인·사각)과 <b>같은 시료·같은 순간</b>에 잰 표를 나란히 보여 줘. 소금물에서 접촉식 Z는 약 3.5배 변하는데 구리는 거의 그대로라는 대비가 설득력이 커.</li>
+    <li>접촉식(사인파)과 <b>같은 시료·같은 순간</b>에 잰 표를 나란히 보여 줘. 소금물에서 접촉식 Z는 약 3.5배 변하는데 구리는 거의 그대로라는 대비가 설득력이 커.</li>
     <li><b>예상과 달리 구리가 W/C에 반응하면:</b> 그게 집게선·온도·충전 높이 같은 교란 때문인지 먼저 확인해 (CU-WIRE 결과와 비교). 그래도 남으면 그대로 보고하고 원인을 토의해.</li>
     <li>이건 실패가 아니라 <b>방식 선택의 근거</b>야. 평가 기준의 "기존 기술의 한계와 실제 구현"에 해당해.</li>
   </ul>
@@ -255,7 +255,7 @@ figcaption{margin-top:6px}
     <tr><td>구리 발진 없음</td><td>74HC14 방향(반달 홈 = 1행 쪽), D6→j2, D5→a5, RF a2–a3</td></tr>
     <tr><td>채웠는데 빈 용기와 비슷하거나 더 높은 값</td><td>구리 집게 A(d2)가 빠졌거나 꼬리에 제대로 안 물림</td></tr>
     <tr><td>같은 시료인데 값이 들쭉날쭉</td><td>집게선 고정, 손·몸 거리 일정하게, 측정 중 아무것도 안 만지기</td></tr>
-    <tr><td>사인·사각 값이 이상해짐</td><td><code>c</code> 직후에도 정상이어야 해. 이상하면 펌웨어를 다시 업로드</td></tr>
+    <tr><td>사인 값이 이상해짐</td><td><code>c</code> 직후에도 정상이어야 해. 이상하면 펌웨어를 다시 업로드</td></tr>
     <tr><td>LCD 판정 OK/ABN</td><td>구리는 참고용. <code>ref c</code>로 기준을 저장해야 표시돼</td></tr>
   </tbody></table></div>
   <h3>검증 기록 (실물 시험 전)</h3>

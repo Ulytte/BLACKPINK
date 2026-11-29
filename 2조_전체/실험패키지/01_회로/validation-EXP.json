@@ -1,9 +1,9 @@
 {
- "configuration": "EXP-Rev5.1",
- "nets": 22,
- "parts": 21,
+ "configuration": "EXP-Rev5.2",
+ "nets": 19,
+ "parts": 20,
  "board_jumpers": 28,
- "external_leads": 25,
+ "external_leads": 19,
  "errors": [
   "끊김: GND → ['B-b', 'R22']",
   "합선: GND ↔ 5V",

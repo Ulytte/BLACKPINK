@@ -999,11 +999,6 @@
 <circle cx="390" cy="492" r="4.5" fill="#888"/>
 <circle cx="366" cy="570" r="4.5" fill="#888"/>
 <text x="392.0" y="531.0" font-size="12" fill="#5a3d00" text-anchor="middle" font-weight="700" transform="rotate(-90 392.0 531.0)">RPB2 1 kΩ</text>
-<line x1="846" y1="444" x2="942" y2="444" stroke="#888" stroke-width="2.5"/>
-<rect x="881.0" y="438.0" width="26" height="12" rx="5" fill="#e3c493" stroke="#6b5a3a" transform="rotate(0.0 894.0 444.0)"/>
-<circle cx="846" cy="444" r="4.5" fill="#888"/>
-<circle cx="942" cy="444" r="4.5" fill="#888"/>
-<text x="836" y="448.0" font-size="12" fill="#5a3d00" text-anchor="end" font-weight="700">RQ 330 Ω 1%</text>
 <rect x="596" y="362" width="68" height="68" rx="4" fill="#333"/><circle cx="630.0" cy="396.0" r="12" fill="#999"/>
 <text x="630.0" y="356" font-size="12" fill="#333" text-anchor="middle" font-weight="700">버튼 SW</text>
 <line x1="174" y1="276" x2="198" y2="276" stroke="#888" stroke-width="2.5"/>
@@ -1161,24 +1156,6 @@
 <polyline points="174,516 174,616 174,636 174,644" fill="none" stroke="#d62728" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="174" cy="516" r="5" fill="#d62728" stroke="#fff"/>
 <text x="179" y="650" font-size="14" fill="#d62728" text-anchor="end" font-weight="700" transform="rotate(-90 179 650)">Arduino D6</text>
-<polyline points="846,492 846,616 846,636 846,644" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="846" cy="492" r="5" fill="#e67e22" stroke="#fff"/>
-<text x="851" y="650" font-size="14" fill="#e67e22" text-anchor="end" font-weight="700" transform="rotate(-90 851 650)">Arduino A2</text>
-<polyline points="846,516 846,616 870,636 870,644" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="846" cy="516" r="5" fill="#e67e22" stroke="#fff"/>
-<text x="875" y="650" font-size="14" fill="#e67e22" text-anchor="end" font-weight="700" transform="rotate(-90 875 650)">Arduino D9</text>
-<polyline points="942,492 942,616 942,636 942,644" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="942" cy="492" r="5" fill="#1f6fb2" stroke="#fff"/>
-<text x="947" y="650" font-size="14" fill="#1f6fb2" text-anchor="end" font-weight="700" transform="rotate(-90 947 650)">Arduino A3</text>
-<polyline points="942,516 942,616 966,636 966,644" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="942" cy="516" r="5" fill="#1f6fb2" stroke="#fff"/>
-<text x="971" y="650" font-size="14" fill="#1f6fb2" text-anchor="end" font-weight="700" transform="rotate(-90 971 650)">사각 집게 Q1</text>
-<polyline points="1038,492 1038,616 1038,636 1038,644" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="1038" cy="492" r="5" fill="#e67e22" stroke="#fff"/>
-<text x="1043" y="650" font-size="14" fill="#e67e22" text-anchor="end" font-weight="700" transform="rotate(-90 1043 650)">사각 집게 Q4</text>
-<polyline points="1038,516 1038,616 1062,636 1062,644" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
-<circle cx="1038" cy="516" r="5" fill="#e67e22" stroke="#fff"/>
-<text x="1067" y="650" font-size="14" fill="#e67e22" text-anchor="end" font-weight="700" transform="rotate(-90 1067 650)">Arduino D8</text>
 <polyline points="1230,516 1230,616 1230,636 1230,644" fill="none" stroke="#d4a017" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="1230" cy="516" r="5" fill="#d4a017" stroke="#fff"/>
 <text x="1235" y="650" font-size="14" fill="#d4a017" text-anchor="end" font-weight="700" transform="rotate(-90 1235 650)">Arduino D2</text>

@@ -43,7 +43,7 @@ def netlist(scenario,R):
         L.append(f'V9 d9i 0 PULSE(5 0 0 50n 50n 0.5m 1m)'); L.append(f'R9 d9i {N("UNO.D9")} 26')
         L.append(f'V8 d8i 0 PULSE(0 5 0 50n 50n 0.5m 1m)'); L.append(f'R8 d8i {N("UNO.D8")} 26')
         a,b=N('Q1'),N('Q4')
-    for k in ('UNO.A0','UNO.A1','UNO.A2','UNO.A3','UNO.D9','UNO.D8','Q4','E1','UNO.D6','RF.1','RF.2'):   # 입력 핀 누설(약 100 MΩ) → 떠 있는 넷 방지
+    for k in ('UNO.A0','UNO.A1','E1','UNO.D6','RF.1','RF.2'):   # 입력 핀 누설(약 100 MΩ) → 떠 있는 넷 방지
         L.append(f'RLK_{k.replace(".","_")} {N(k)} 0 100meg')
     if R: L+= [f'RBULK {a} pm {R}', f'CDL pm {b} 40u', f'RLK pm {b} 100k']
     return '\n'.join(L)
@@ -86,16 +86,4 @@ for R in (200,206,None):
         o=op('sine',None); row['DC_op']={pins[k]:round(o.get(N(k),0.0),3) for k in pins}
         o=op('sine',200); row['DC_op_R200']={pins[k]:round(o.get(N(k),0.0),3) for k in pins}
     out['sine_R'+str(R)]=row; print('sine',R,{k:(round(v,3) if isinstance(v,float) else v) for k,v in row.items()})
-qp=[N('UNO.A2'),N('UNO.A3'),N('Q4')]
-for R in (200,206):
-    t,c,iv=run('sq',R,0.03,qp)
-    ix=lambda tt:np.interp(tt,t,c[qp[0]]),
-    S9=[];S1=[]
-    for k in range(20,29):
-        b=k*1e-3
-        p9=np.interp(b+150e-6,t,c[qp[0]]); p1=np.interp(b+262e-6,t,c[qp[1]])
-        n9=np.interp(b+0.5e-3+150e-6,t,c[qp[0]]); n1=np.interp(b+0.5e-3+262e-6,t,c[qp[1]])
-        S9.append(p9-n9); S1.append(p1-n1)
-    s9,s1=np.mean(S9),np.mean(S1); Z=330*(s1+s9)/(s9-s1)
-    out['sq_R'+str(R)]={'Z_sym':float(Z),'S9':float(s9),'S1':float(s1)}; print('sq',R,round(Z,2))
 (HERE/'spice_check.json').write_text(json.dumps(out,ensure_ascii=False,indent=1),encoding='utf8')

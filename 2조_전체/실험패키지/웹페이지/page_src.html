@@ -110,7 +110,7 @@ figcaption{margin-top:6px}
 </style>
 
 <div class="top"><div class="in">
-  <div class="brand">2조 W/C 실험<small>실험 보드 Rev 5.1</small></div>
+  <div class="brand">2조 W/C 실험<small>실험 보드 Rev 5.2 · 사인파</small></div>
   <div class="prog"><span id="progtxt">0 / 0</span><div class="bar"><i id="progbar"></i></div><button id="resetchk" type="button" title="이 기기의 체크 표시를 모두 지움">체크 초기화</button></div>
 </div></div>
 
@@ -147,7 +147,7 @@ figcaption{margin-top:6px}
       <tr><td class="n">5</td><td>본 실험: W/C 6수준 × 독립 배합 3회 = 18배합 (하루 6배합 × 3일)</td><td>하루 3~4시간</td></tr>
       <tr><td class="n">6</td><td><code>analyze.py</code>로 분석 → 보고서</td><td>10분</td></tr>
     </tbody></table></div>
-  <p><b>측정 방식:</b> 같은 시료를 <b>사인파(집게 E1·E4) → 사각파(집게 Q1·Q4)</b> 순서로 재. 회로는 브레드보드 한 장에 둘 다 꽂혀 있고 집게 두 개만 옮기면 돼. 와셔 A 볼트는 항상 1번(E1/Q1), B는 항상 4번(E4/Q4).</p>
+  <p><b>측정 방식:</b> 와셔 전극을 <b>사인파(동기검파)</b>로 재. 집게는 와셔 A → <b>E1(j54)</b>, 와셔 B → <b>E4(j56)</b>로 고정이야. 사각파는 팀 결정으로 뺐어</p>
   <div class="note"><b>구리테이프 비접촉 대조 실험</b>은 따로 있는 <b>구리 대조 실험 가이드</b>를 봐. 같은 보드(1~9행 74HC14 추가)·같은 펌웨어로, 매 회차 <code>s</code> 다음에 <code>c</code> 하나만 더 쳐.</div>
   <p class="small">파일 위치: GitHub 저장소 <code>2조_전체/실험패키지/</code> — 스케치 <code>02_펌웨어/wc_meter/wc_meter.ino</code>, PC <code>03_PC/logger.py</code>·<code>analyze.py</code>, 순서표 <code>01_회로/꽂는_순서표.md</code></p>
 </section>
@@ -161,18 +161,24 @@ figcaption{margin-top:6px}
       <tr><td>Arduino Uno, 브레드보드 830, I2C LCD 16×2, 점퍼선</td><td>1식</td><td>키트</td><td></td></tr>
       <tr><td>LM358 (DIP-8)</td><td>1</td><td>구매품</td><td></td></tr>
       <tr><td>저항 10 kΩ ×3, 4.7 kΩ ×2, 1 kΩ ×<b>6</b></td><td></td><td>키트</td><td>1 kΩ: RV2b 1개 + 풀다운 5개 <span class="chip new">Rev 5</span></td></tr>
-      <tr class="hl"><td>저항 330 Ω 1% (331F)</td><td><b>2</b></td><td>구매품</td><td>R1(사인) + RQ(사각). <b>수량 확인 필요.</b> 1개뿐이면 RQ는 100 Ω 3개 직렬(300 Ω)로 대신하고 <code>rq</code>에 실측값 입력</td></tr>
+      <tr><td>저항 330 Ω 1% (331F)</td><td>1</td><td>구매품</td><td>R1</td></tr>
       <tr class="hl"><td>세라믹 103 (10 nF), 472 (4.7 nF), 104 (0.1 µF)</td><td>각 1</td><td>커패시터 키트</td><td><b>키트에 있는지 확인 필요</b></td></tr>
-      <tr><td>전해 10 µF 50 V</td><td>2</td><td>구매품</td><td>CS, CV. 긴 다리 = +</td></tr>
+      <tr><td>전해 10 µF 50 V</td><td>2</td><td>구매품</td><td>CS, CV. 긴 다리 = +. <b>없으면 아래 대체</b></td></tr>
       <tr><td>푸시버튼</td><td>1</td><td>키트</td><td>없어도 됨 (PC 명령으로 대신)</td></tr>
       <tr><td>방수 DS18B20 + 4.7 kΩ</td><td>1</td><td>구매품</td><td></td></tr>
       <tr><td>악어클립 케이블</td><td>2</td><td>구매품</td><td>와셔 볼트 → 보드</td></tr>
-      <tr><td>멀티미터</td><td>1</td><td></td><td>점검·보정 필수</td></tr>
+      <tr><td>멀티미터</td><td>—</td><td></td><td><b>쓰지 않음</b> (빌릴 수 있으면 고장 찾을 때 편함)</td></tr>
     </tbody></table></div>
+  <div class="note"><b>전해 10 µF가 없을 때</b> (모의 실행으로 확인한 대체)
+    <ul>
+      <li><b>CS</b>: 104(0.1 µF)를 <b>2~3개 병렬</b> — <span class="m">c30–c32, d30–b32, e30–e32</span> (방향 없음). 104 하나만으론 신호가 부족해서 펌웨어가 "사인파 없음"으로 거부해. 2개(0.2 µF)부터 200 / 206 Ω 구별 d ≈ 35.</li>
+      <li><b>CV</b>: 104 한 개 <span class="m">c40 – T-32</span> (추정, 기준 전압 안정용)</li>
+      <li>세라믹 105(1 µF)·106(10 µF)이 있으면 그게 더 좋아. 두 자리 숫자(10, 20, 30 …)는 pF라 못 써.</li>
+    </ul></div>
 
   <h3>보드 조립</h3>
   <ul class="check" data-group="prep">
-    <li><label><input type="checkbox" id="c-prep-1"><span>R1·RQ를 꽂기 <b>전에</b> 멀티미터로 재서 값 적어 두기 (예: 329.6 Ω)</span></label></li>
+    <li><label><input type="checkbox" id="c-prep-1"><span>꽂기 전에 순서표를 옆에 두고 한 줄씩 체크하면서 꽂기 (멀티미터 없이 하니까 조립 단계에서 실수를 막는 게 중요)</span></label></li>
     <li><label><input type="checkbox" id="c-prep-2"><span>칩 LM358 꽂기 — 반달 홈이 1행 쪽(왼쪽)</span></label></li>
     <li><label><input type="checkbox" id="c-prep-3"><span>레일 점퍼 1~6번 (위·아래 레일 25/26 이어 주기)</span></label></li>
     <li><label><input type="checkbox" id="c-prep-4"><span>저항·커패시터·버튼 (아래 ② 표) — 전해 커패시터 방향 확인</span></label></li>
@@ -182,11 +188,10 @@ figcaption{margin-top:6px}
   <div class="note">기존 4S 보드가 있으면 <b>바뀐 것만</b> 더하면 돼 (표에서 노란 줄):
     <ul>
       <li>풀다운 1 kΩ 5개: b11→T-8, c11→T-7, a30→T-24 (LM358 1번 쪽) / g11→B-9, i11→B-7 (7번 쪽)</li>
-      <li>사각파: RQ 330 Ω g30–g34, D9→j30, A2→i30, A3→i34, D8→j38, 집게 단자 Q1 = j34, Q4 = i38</li>
       <li>버튼: e20·e22·f20·f22, D7→a20, 점퍼 a22→T-17</li>
     </ul></div>
   <p class="small">배선 그림 (옆으로 밀어서 보기). 글자가 겹치는 곳은 아래 표가 기준이야.</p>
-  <div class="fig"><img src="breadboard-EXP.png" alt="실험 보드 Rev 5 브레드보드 배선 그림: LM358, 필터, 풀다운, 사각파 저항 RQ, 버튼, 외부 선 위치"></div>
+  <div class="fig"><img src="breadboard-EXP.png" alt="실험 보드 Rev 5.2 브레드보드 배선 그림: LM358 사인파 회로, 풀다운, 버튼, 74HC14 구리 회로, 외부 선 위치"></div>
   <details><summary><b>구멍 번호 표 펼치기</b> (wiring-EXP.json에서 자동 생성)</summary>
   {{HOLES}}
   </details>
@@ -195,26 +200,16 @@ figcaption{margin-top:6px}
   <ul class="check" data-group="fw">
     <li><label><input type="checkbox" id="c-fw-1"><span>Arduino IDE에서 <code>wc_meter.ino</code> 열기 → 보드 "Arduino Uno" → 업로드 (추가 라이브러리 없음)</span></label></li>
     <li><label><input type="checkbox" id="c-fw-2"><span>시리얼 모니터 115200 baud, 줄 끝 "새 줄" → <code>h</code> 입력해서 명령 목록 확인</span></label></li>
-    <li><label><input type="checkbox" id="c-fw-3"><span><code>r1 329.6</code>, <code>rq 330.1</code>처럼 실측값 입력 (EEPROM에 저장됨) → <code>info</code>로 확인</span></label></li>
+    <li><label><input type="checkbox" id="c-fw-3"><span><code>info</code>로 설정 확인. <code>r1</code>은 기본값 330 그대로 (1% 저항이라 충분). IDE 1.8에서 <code>'Acc' was not declared</code> 오류가 나면 옛 파일이니 최신 <code>wc_meter.ino</code>로 바꿔</span></label></li>
   </ul>
   <p class="small">옛 스케치 <code>contact_sine_4S.ino</code>는 쓰지 않아 (MID/AMP 옛 값, RMS 방식).</p>
 
-  <h3>전원 점검</h3>
-  <p>멀티미터 검은 리드 = GND. 집게 E1–E4에 100 Ω 시험 저항을 물린 상태.</p>
-  <div class="tw"><table>
-    <thead><tr><th>측정 위치</th><th>정상 (추정, USB 5 V 기준)</th><th>다르면</th></tr></thead>
-    <tbody>
-      <tr><td>LM358 8번</td><td class="m">4.7 ~ 5.1 V</td><td>칩 방향·5 V 레일</td></tr>
-      <tr><td>LM358 4번</td><td class="m">0 V</td><td></td></tr>
-      <tr><td>LM358 1번 (사인 출력, DC)</td><td class="m">약 2.1 V (5 V의 42%)</td><td>필터·D3 선</td></tr>
-      <tr><td>LM358 5번, 7번</td><td class="m">약 1.8 V (5 V의 36%)</td><td>RV1·RV2a·RV2b 값, CV 방향</td></tr>
-      <tr><td>A1, A0 줄 (DC)</td><td class="m">약 1.8 V</td><td>CS 방향, R1</td></tr>
-      <tr><td>CS 양 끝</td><td class="m">+ 쪽이 약 0.3 V 높음</td><td><b>반대면 CS를 뒤집어 꽂기</b></td></tr>
-    </tbody></table></div>
+  <h3>동작 점검 (멀티미터 없이)</h3>
+  <div class="note w"><b>두 번 확인:</b> LM358 방향(반달 홈 = 1행 쪽), 전해 커패시터 CS·CV 방향(긴 다리 = +, 순서표 "다리 1"), 5 V·GND 레일 점퍼. USB를 꽂고 칩이나 부품이 뜨거워지면 <b>바로 뽑아.</b></div>
   <ul class="check" data-group="pc">
-    <li><label><input type="checkbox" id="c-pc-1"><span>전압 표 통과</span></label></li>
-    <li><label><input type="checkbox" id="c-pc-2"><span><code>s</code> → MEAS 줄의 Z가 시험 저항 실측값 ±2% 안</span></label></li>
-    <li><label><input type="checkbox" id="c-pc-3"><span>집게를 Q1·Q4로 옮겨 <code>q</code> → 같은 확인</span></label></li>
+    <li><label><input type="checkbox" id="c-pc-1"><span>USB 연결 → Arduino 전원 LED·LCD 백라이트 켜짐, 시리얼에 <code># 2조 W/C 측정기 Rev5 시작</code></span></label></li>
+    <li><label><input type="checkbox" id="c-pc-2"><span>집게 E1·E4에 키트 100 Ω → <code>s</code> → Z가 <b>94~106 Ω</b></span></label></li>
+    <li><label><input type="checkbox" id="c-pc-3"><span>키트 1 kΩ → <code>s</code> → <b>940~1060 Ω</b></span></label></li>
     <li><label><input type="checkbox" id="c-pc-4"><span>(오실로스코프가 있으면) 1번 핀이 아래가 평평하지 않은 사인파, 약 1.1~3.1 V</span></label></li>
   </ul>
 
@@ -277,8 +272,8 @@ figcaption{margin-top:6px}
       <line class="dim" x1="64" y1="190" x2="236" y2="190"/><text class="lab sm" x="150" y="184" text-anchor="middle">와셔 면 사이 — 실측해서 기록</text>
       <line class="dim" x1="50" y1="28" x2="250" y2="28"/><text class="lab sm" x="150" y="22" text-anchor="middle">67 mm (바깥)</text>
       <text class="lab sm" x="150" y="258" text-anchor="middle">폭 중앙 · 충전 높이 50 mm</text>
-      <text class="lab sm" x="150" y="110" text-anchor="middle">A → E1 / Q1</text>
-      <text class="lab sm" x="150" y="128" text-anchor="middle">B → E4 / Q4</text>
+      <text class="lab sm" x="150" y="110" text-anchor="middle">A → E1 (j54)</text>
+      <text class="lab sm" x="150" y="128" text-anchor="middle">B → E4 (j56)</text>
     </svg>
     <figcaption class="small">위에서 본 모습. A는 항상 1번 단자, B는 항상 4번 단자.</figcaption>
   </figure>
@@ -296,14 +291,14 @@ figcaption{margin-top:6px}
     <li><label><input type="checkbox" id="c-cell-5"><span>바깥에서: <b>M12 → M4 → 너트</b>. 손으로 꽉 + 렌치로 살짝만 (세게 조이면 PET가 찌그러져 샘)</span></label></li>
     <li><label><input type="checkbox" id="c-cell-6"><span>반대쪽 벽도 똑같이. 바깥에 <b>A</b>, <b>B</b> 유성펜으로 표시</span></label></li>
     <li><label><input type="checkbox" id="c-cell-7"><span>자로 <b>두 M12 와셔 면 사이 거리</b>를 재서 기록 (보고서에 셀 치수로 씀)</span></label></li>
-    <li><label><input type="checkbox" id="c-cell-8"><span>멀티미터 저항 모드로 볼트 바깥 끝 ↔ 같은 쪽 안쪽 M12 와셔: 거의 0 Ω이면 연결 정상. 빈 용기에서 A ↔ B는 끊김(OL)이어야 함</span></label></li>
+    <li><label><input type="checkbox" id="c-cell-8"><span>연결 확인은 누수 시험 때: 물을 채운 채 <code>s</code> → "전극 열림" 경고가 안 뜨면 볼트–와셔 연결 정상</span></label></li>
     <li><label><input type="checkbox" id="c-cell-9"><span>누수 시험(2단계): 물 50 mm, 하루. 새면 벽과 바깥 M12 사이(또는 안쪽 M12와 벽 사이)에 고무 패킹 추가</span></label></li>
   </ul>
 
   <h3>집게 연결</h3>
   <ul>
     <li><b>바깥으로 나온 볼트 끝(너트 바깥 나사산)</b>에 악어클립을 물려. 너트에 물려도 돼. 둘 다 볼트와 붙어 있어.</li>
-    <li>집게 반대쪽은 보드 단자로: 사인파 측정 땐 A → <b>E1(j54)</b>, B → <b>E4(j56)</b>. 사각파 측정 땐 A → <b>Q1(j34)</b>, B → <b>Q4(i38)</b>.</li>
+    <li>집게 반대쪽은 보드 단자로: A → <b>E1(j54)</b>, B → <b>E4(j56)</b>.</li>
     <li>두 집게, 두 볼트 끝이 <b>서로 닿지 않게</b> 해. 바깥 볼트와 벽 바깥면은 <b>항상 마른 상태로</b> 유지해. 젖은 벽을 타고 A와 B 사이에 전류가 새면 값이 틀어져.</li>
     <li>집게선은 짧게, 테이프로 책상에 고정해. 측정 중에 선이 흔들리면 접촉 저항이 바뀌어.</li>
     <li>볼트 끝은 측정 전에 한 번씩 닦아 줘 (시멘트 가루·녹이 끼면 접촉이 나빠짐).</li>
@@ -321,9 +316,8 @@ figcaption{margin-top:6px}
       <tr><td class="m">w</td><td>물 넣은 순간 (경과 시간 기록 시작)</td></tr>
       <tr><td class="m">t</td><td>온도 (센서를 페이스트 가운데에 30초 넣은 뒤)</td></tr>
       <tr><td class="m">s</td><td>사인파 측정 (집게 E1·E4) — 3회 반복 중앙값, 약 2초</td></tr>
-      <tr><td class="m">q</td><td>사각파 측정 (집게 Q1·Q4) — 약 1초</td></tr>
       <tr><td class="m">c</td><td>구리테이프 비접촉 측정 (구리 집게 d2·d8) — 결과는 주파수 Hz, 약 2초</td></tr>
-      <tr><td class="m">ref s / q / c</td><td>지금 시료를 기준으로 저장 (5회 측정)</td></tr>
+      <tr><td class="m">ref s / ref c</td><td>지금 시료를 기준으로 저장 (5회 측정)</td></tr>
       <tr><td class="m">sig 3.2</td><td>LCD 판정에 쓸 σ (분석에서 구한 σ_배합)</td></tr>
       <tr><td class="m">alpha 0.020</td><td>온도계수 (4단계에서 구한 값)</td></tr>
       <tr><td class="m">info / reset</td><td>설정 보기 / 초기화</td></tr>
@@ -332,7 +326,7 @@ figcaption{margin-top:6px}
   <h3>이름 규칙 (분석기가 이걸로 묶음)</h3>
   <div class="tw"><table><thead><tr><th>이름</th><th>뜻</th></tr></thead><tbody>
     <tr><td class="m">W050-B1-M1</td><td>W/C 0.50, 배합 1번, 측정 회차 1</td></tr>
-    <tr><td class="m">CAL-100.4</td><td>보정 저항 (멀티미터 값을 이름에)</td></tr>
+    <tr><td class="m">CAL-100</td><td>보정 저항 (표시값을 이름에)</td></tr>
     <tr><td class="m">SALT-4</td><td>소금물 4 g/L</td></tr>
     <tr><td class="m">ALPHA-15</td><td>α 측정, 15 °C 단계 (단계마다 이름 바꾸기)</td></tr>
   </tbody></table></div>
@@ -341,10 +335,10 @@ figcaption{margin-top:6px}
 <section id="s1">
   <h2><span class="st">STEP 1</span>보정 저항 <span class="small">20분</span></h2>
   <ul class="check" data-group="s1">
-    <li><label><input type="checkbox" id="c-s1-1"><span>키트 100 Ω, 1 kΩ을 멀티미터로 재기 (예: 100.4, 996)</span></label></li>
-    <li><label><input type="checkbox" id="c-s1-2"><span>집게 E1·E4에 100 Ω → <code>l CAL-100.4</code> → <code>t</code> → <code>s</code> → 집게를 Q1·Q4로 → <code>q</code></span></label></li>
-    <li><label><input type="checkbox" id="c-s1-3"><span>1 kΩ도 같은 방법</span></label></li>
-    <li><label><input type="checkbox" id="c-s1-4"><span>합격: 둘 다 ±2% 안 (넘으면 <code>r1</code>/<code>rq</code> 입력, 집게 물림 확인)</span></label></li>
+    <li><label><input type="checkbox" id="c-s1-1"><span>키트 100 Ω: 집게 E1·E4 → <code>l CAL-100</code> → <code>t</code> → <code>s</code> 3번</span></label></li>
+    <li><label><input type="checkbox" id="c-s1-2"><span>키트 1 kΩ: <code>l CAL-1000</code>으로 같은 방법</span></label></li>
+    <li><label><input type="checkbox" id="c-s1-3"><span>330 Ω 1% 여분이 있으면 <code>l CAL-330</code>으로 한 번 더 (가장 정확한 확인)</span></label></li>
+    <li><label><input type="checkbox" id="c-s1-4"><span>합격: 키트 저항 ±6% 안, 330 Ω 1%는 ±2% 안, 같은 저항 3번 측정이 서로 0.5% 안</span></label></li>
   </ul>
 </section>
 
@@ -361,7 +355,7 @@ figcaption{margin-top:6px}
   <h2><span class="st">STEP 3</span>소금물 단조성 <span class="small">30분</span></h2>
   <ul class="check" data-group="s3">
     <li><label><input type="checkbox" id="c-s3-1"><span>정제수 300 ml에 소금 0.6 g / 1.2 g / 2.4 g (= 2, 4, 8 g/L) 세 병</span></label></li>
-    <li><label><input type="checkbox" id="c-s3-2"><span>각각 50 mm까지 → <code>l SALT-2</code> → <code>t</code> → <code>s</code> → 집게 옮겨 <code>q</code> → 헹구고 다음 농도</span></label></li>
+    <li><label><input type="checkbox" id="c-s3-2"><span>각각 50 mm까지 → <code>l SALT-2</code> → <code>t</code> → <code>s</code> → 헹구고 다음 농도</span></label></li>
     <li><label><input type="checkbox" id="c-s3-3"><span>합격: 농도↑ → Z↓ (보고서 3절에서 자동 확인)</span></label></li>
   </ul>
 </section>
@@ -372,7 +366,7 @@ figcaption{margin-top:6px}
   <ul class="check" data-group="s4">
     <li><label><input type="checkbox" id="c-s4-1"><span>소금물을 냉장고에서 약 10 °C로 식혀 용기에 50 mm까지</span></label></li>
     <li><label><input type="checkbox" id="c-s4-2"><span>미지근한 물(약 35 °C)을 담은 큰 그릇에 용기를 담가 천천히 데우기</span></label></li>
-    <li><label><input type="checkbox" id="c-s4-3"><span>약 3 °C 오를 때마다: <code>l ALPHA-12</code> → 저어 섞기 → <code>t</code> → 센서 빼기 → <code>s</code> → 집게 옮겨 <code>q</code> → 센서 넣고 <code>t</code></span></label></li>
+    <li><label><input type="checkbox" id="c-s4-3"><span>약 3 °C 오를 때마다: <code>l ALPHA-12</code> → 저어 섞기 → <code>t</code> → 센서 빼기 → <code>s</code> → 센서 넣고 <code>t</code></span></label></li>
     <li><label><input type="checkbox" id="c-s4-4"><span>12 → 27 °C, 6단계 이상</span></label></li>
     <li><label><input type="checkbox" id="c-s4-5"><span>보고서 1절의 α를 <code>alpha 0.0xx</code>로 입력</span></label></li>
   </ul>
@@ -418,7 +412,7 @@ figcaption{margin-top:6px}
   <ul class="check" data-group="eve">
     <li><label><input type="checkbox" id="c-e-1"><span>시멘트·정제수·용기·도구를 실험실에 하룻밤 (재료를 실온으로, ΔT ≤ 1 °C 목표)</span></label></li>
     <li><label><input type="checkbox" id="c-e-2"><span>폐기용 양동이·비닐봉지, 물티슈, 장갑·보안경·마스크</span></label></li>
-    <li><label><input type="checkbox" id="c-e-3"><span><code>info</code>로 r1·rq·alpha 확인, logger 켜기</span></label></li>
+    <li><label><input type="checkbox" id="c-e-3"><span><code>info</code>로 r1·alpha 확인, logger 켜기</span></label></li>
   </ul>
 
   <h3 id="timer">배합 타이머</h3>
@@ -438,9 +432,9 @@ figcaption{margin-top:6px}
       <tr data-t="30"><td class="m">0:30</td><td>스패츌러로 3분 섞기. 바닥·벽을 긁어 덩어리 없게</td><td></td></tr>
       <tr data-t="210"><td class="m">3:30</td><td>와셔 용기에 50 mm 선까지 붓기, 바닥을 10번 톡톡 쳐서 기포 빼기</td><td></td></tr>
       <tr data-t="300"><td class="m">5:00</td><td>1회차 이름 입력</td><td class="m">l W050-B1-M1</td></tr>
-      <tr data-t="600"><td class="m">10:00</td><td><b>1회차:</b> 10초 재혼합(와셔 건드리지 않게) → 선 맞추기 → 센서 30초 → <code>t</code> → 센서 빼기 → 집게 E1·E4 <code>s</code> → (구리 대조 실험도 하면 <code>c</code>) → 집게 Q1·Q4 <code>q</code> → 센서 30초 <code>t</code></td><td class="m">t · s · (c) · q · t</td></tr>
+      <tr data-t="600"><td class="m">10:00</td><td><b>1회차:</b> 10초 재혼합(와셔 건드리지 않게) → 선 맞추기 → 센서 30초 → <code>t</code> → 센서 빼기 → 집게 E1·E4 <code>s</code> → (구리 대조 실험도 하면 <code>c</code>) → 센서 30초 <code>t</code></td><td class="m">t · s · (c) · t</td></tr>
       <tr data-t="870"><td class="m">14:30</td><td>2회차 이름 입력</td><td class="m">l W050-B1-M2</td></tr>
-      <tr data-t="900"><td class="m">15:00</td><td><b>2회차:</b> 1회차와 똑같이</td><td class="m">t · s · (c) · q · t</td></tr>
+      <tr data-t="900"><td class="m">15:00</td><td><b>2회차:</b> 1회차와 똑같이</td><td class="m">t · s · (c) · t</td></tr>
       <tr data-t="1020"><td class="m">17:00</td><td>정리: 페이스트를 봉지에 긁어 담기 → 용기·와셔를 물티슈로 닦고 <b>양동이 물</b>에 헹구기 → 물기 제거</td><td></td></tr>
     </tbody></table></div>
   <ul class="small">
@@ -464,7 +458,6 @@ figcaption{margin-top:6px}
     <li>기준 0.50 대비 Δ, d = Δ/σ_배합, <b>|Δ| ≥ 3σ_배합이면 "구별됨"</b></li>
     <li>ANOVA p값, 단조성</li>
     <li><b>검출 가능한 최소 W/C 변화 = 3σ_배합 / 감도</b> → 판정선 0.016과 비교. 이게 프로젝트 질문의 답이야</li>
-    <li>사인 대 사각: |감도|/σ_배합이 큰 쪽. 20% 안으로 비슷하면 규칙대로 간단한 사각파</li>
   </ol>
   <div class="note">결과가 "구별 못 함"이어도 <b>근거 있는 결과</b>야. 그대로 보고하고, 무엇이 σ를 키웠는지(온도, 수화 드리프트, 배합 손 오차)를 보고서 숫자로 설명해.</div>
   <p class="small">분석에서 나온 σ_배합을 <code>sig 3.2</code>처럼 넣으면 LCD 판정도 같은 기준으로 표시돼 (시연용).</p>
@@ -476,10 +469,8 @@ figcaption{margin-top:6px}
     <thead><tr><th>증상 / WARN</th><th>원인과 조치</th></tr></thead>
     <tbody>
       <tr><td>사인파 없음</td><td>LM358 방향(반달 홈 = 1행 쪽), D3 선, 8번 5 V, C1·C2 값</td></tr>
-      <tr><td>전극 열림: 사인 단자 E1·E4</td><td>집게가 Q 단자에 있거나 빠짐, 페이스트가 와셔에 안 닿음(충전 높이)</td></tr>
-      <tr><td>전극 열림: 사각 단자 Q1·Q4</td><td>집게가 E 단자에 있거나 빠짐</td></tr>
-      <tr><td>전극 합선</td><td>두 집게가 서로 닿음, E1/Q1 줄 점퍼 확인</td></tr>
-      <tr><td>사각파 없음</td><td>D9→j30, D8→j38, A2→i30 선</td></tr>
+      <tr><td>전극 열림: 사인 단자 E1·E4</td><td>집게가 빠짐, 페이스트가 와셔에 안 닿음(충전 높이)</td></tr>
+      <tr><td>전극 합선</td><td>두 집게가 서로 닿음, E1 줄(j54) 점퍼 확인</td></tr>
       <tr><td>온도센서 응답 없음</td><td>D2 선, 4.7 kΩ 풀업(RT), 빨강 = 5 V / 검정 = GND / 노랑 = D2</td></tr>
       <tr><td>온도 측정이 5분 넘게 지났음</td><td><code>t</code>를 다시</td></tr>
       <tr><td>LCD가 안 켜짐</td><td>측정은 정상 (LCD 없어도 동작). 백팩 뒷면 가변저항으로 대비 조절, <code>info</code>에 주소가 나오는지</td></tr>
@@ -495,9 +486,9 @@ figcaption{margin-top:6px}
     <tbody>
       <tr><td>배선 연결</td><td>union-find 검사</td><td>끊김·합선·구멍 중복·자기 합선 0</td></tr>
       <tr><td>검증기 자체</td><td>일부러 틀린 배선 6종</td><td>6종 모두 잡아냄</td></tr>
-      <tr><td>배선 = 회로</td><td>배선표 → ngspice, LM358 교차 왜곡 모델</td><td>Z 200.04 / 206.04 Ω (참값 200 / 206), 사인 1.10~3.12 V, 가상 접지 1.815 V, CS 극성 정상, 사각 200.3 / 206.3 Ω</td></tr>
-      <tr><td>펌웨어 컴파일</td><td>avr-gcc (Uno)</td><td>경고 0, 플래시 73%, RAM 48%</td></tr>
-      <tr><td>실제 바이너리</td><td>simavr 사이클 에뮬 + 회로 모델 + DS18B20 흉내</td><td>온도·CRC 정상, 사각 반주기 안에 ADC 끝(361/500 µs), 3% 차이 구별</td></tr>
+      <tr><td>배선 = 회로</td><td>배선표 → ngspice, LM358 교차 왜곡 모델</td><td>Z 200.04 / 206.04 Ω (참값 200 / 206), 사인 1.10~3.12 V, 가상 접지 1.815 V, CS 극성 정상</td></tr>
+      <tr><td>펌웨어 컴파일</td><td>Arduino IDE 1.8과 같은 빌드</td><td>스케치 경고 0, 플래시 67%, RAM 47%</td></tr>
+      <tr><td>실제 바이너리</td><td>simavr 사이클 에뮬 + 회로 모델 + DS18B20 흉내</td><td>온도·CRC 정상, 사인 3% 차이 구별, 23 °C → 20 °C 환산 206.11 Ω (참값 206), 구리 카운트 정확</td></tr>
       <tr><td>펌웨어 로직</td><td>PC 모의 실행</td><td>집게·센서 경고, 50~3000 Ω, 60 Hz 50 mV에도 사인 +0.1%, 온도 보정, 기준·3σ, 버튼, LCD 글자, 설정 유지</td></tr>
       <tr><td>기록·분석</td><td>가상 실험 18배합 + 보정 + 소금물 + α</td><td>α 0.0201 (넣은 값 0.020), 소금물 단조, 보정 오차 &lt; 0.6%</td></tr>
     </tbody></table></div>

@@ -14,13 +14,7 @@ N['VG']['ends']+=['RPB1.1','RPB2.1']
 N['GND']['ends']+=['RPA1.2','RPA2.2','RPA3.2','RPB1.2','RPB2.2']
 H.update({'RPA1.1':'b11','RPA1.2':'T-8','RPA2.1':'c11','RPA2.2':'T-7','RPA3.1':'a30','RPA3.2':'T-24',
           'RPB1.1':'g11','RPB1.2':'B-9','RPB2.1':'i11','RPB2.2':'B-7'})
-# --- 사각파(구성 4 변형): D9 → RQ 330 Ω → 집게 Q1(와셔 A), 집게 Q4(와셔 B) → D8. A2 = D9 쪽, A3 = 전극 쪽
-d['parts'].append(['RQ','330 Ω 1%','resistor'])
-N['QDRV']={'color':'I','ends':['UNO.D9','RQ.1','UNO.A2']}
-N['QNODE']={'color':'V','ends':['RQ.2','Q1','UNO.A3']}
-N['QRET']={'color':'I','ends':['UNO.D8','Q4']}
-H.update({'UNO.D9':'j30','UNO.A2':'i30','RQ.1':'g30','RQ.2':'g34','Q1':'j34','UNO.A3':'i34','UNO.D8':'j38','Q4':'i38'})
-d['external_leads']+= [['UNO.D9','j30'],['UNO.A2','i30'],['Q1','j34'],['UNO.A3','i34'],['UNO.D8','j38'],['Q4','i38']]
+# (Rev 5.2) 사각파 회로는 팀 결정으로 제외 — 사인파 + 구리만
 # --- 버튼: 가운데 홈에 걸침 (20행·22행). D7(내부 풀업) ↔ GND
 d['parts'].append(['SW','택트 스위치','button'])
 N['BTN']={'color':'T','ends':['UNO.D7','SW.1']}
@@ -43,7 +37,7 @@ H.update({'RF.1':'a2','RF.2':'a3','CD2.1':'i2','CD2.2':'B-1','UNO.D5':'a5','UNO.
 d['board_jumpers']+= [['CUOUT','b3','b4','F'],['GND','a6','T-4','G'],['GND','a8','T-6','G'],
                       ['GND','h3','B-2','G'],['GND','h5','B-4','G'],['GND','h7','B-5','G']]
 d['external_leads']+= [['UNO.D5','a5'],['UNO.D6','j2'],['CuA','d2'],['CuB','d8']]
-d['configuration']='EXP-Rev5.1'
-d['clip_note']='와셔 볼트 2개의 집게선을 사인파 측정 땐 E1·E4(j54·j56), 사각파 측정 땐 Q1·Q4(j34·i38)에 꽂는다'
+d['configuration']='EXP-Rev5.2'
+d['clip_note']='와셔 볼트 2개의 집게선: 와셔 A → E1(j54), 와셔 B → E4(j56)'
 out=pathlib.Path(__file__).parent/'wiring-EXP.json'
 out.write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding='utf8'); print('wrote',out.name,len(d['parts']),'parts')

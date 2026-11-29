@@ -8,10 +8,10 @@ def mut(desc, fn):
 ok=True
 try:
     ok&=mut('RPB1을 CD가 쓰는 B-8에 꽂음(구멍 중복)', lambda d: d['holes'].__setitem__('RPB1.2','B-8'))
-    ok&=mut('RQ 두 다리를 같은 줄(g30, h30)에 꽂음', lambda d: d['holes'].__setitem__('RQ.2','h30'))
+    ok&=mut('R1 두 다리를 같은 줄(a32, b32)에 꽂음', lambda d: d['holes'].__setitem__('R1.2','b32'))
     ok&=mut('GND 레일 25/26 연결 점퍼 빠짐', lambda d: d['board_jumpers'].remove(['GND','T-25','T-26','G']))
     ok&=mut('VG 점퍼 h11→i56 빠짐(E4 끊김)', lambda d: d['board_jumpers'].remove(['VG','h11','i56','V']))
-    ok&=mut('A3 선을 i34 대신 i35에 꽂음', lambda d: (d['holes'].__setitem__('UNO.A3','i35'), d['external_leads'].__setitem__([e for e,_ in d['external_leads']].index('UNO.A3'),['UNO.A3','i35'])))
+    ok&=mut('A0 선을 j55 대신 j57에 꽂음', lambda d: (d['holes'].__setitem__('UNO.A0','j57'), d['external_leads'].__setitem__([e for e,_ in d['external_leads']].index('UNO.A0'),['UNO.A0','j57'])))
     ok&=mut('버튼 GND 점퍼를 5V 레일(T+17)에 꽂음', lambda d: d['board_jumpers'].__setitem__(d['board_jumpers'].index(['GND','a22','T-17','G']),['GND','a22','T+17','G']))
 finally:
     src.write_text(orig,encoding='utf8')
