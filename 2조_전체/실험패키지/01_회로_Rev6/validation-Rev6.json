@@ -1,0 +1,11 @@
+{
+ "configuration": "EXP-Rev6",
+ "nets": 12,
+ "parts": 19,
+ "board_jumpers": 6,
+ "external_leads": 13,
+ "errors": [
+  "끊김: GND → ['B-a', 'T-a']"
+ ],
+ "scope": "연결(토폴로지)만 검사. 전기적 동작은 spice_from_wiring.py로 확인."
+}

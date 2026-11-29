@@ -1,0 +1,381 @@
+{
+ "configuration": "EXP-Rev6",
+ "nets": {
+  "5V": {
+   "color": "P",
+   "ends": [
+    "UNO.5V",
+    "DS.red",
+    "LCD.VCC",
+    "RT.1",
+    "U1.8",
+    "RV1.1",
+    "CD.1"
+   ]
+  },
+  "GND": {
+   "color": "G",
+   "ends": [
+    "UNO.GND",
+    "DS.black",
+    "LCD.GND",
+    "U1.4",
+    "C2.2",
+    "RV2b.2",
+    "CV.2",
+    "CD.2",
+    "RPA1.2",
+    "RPA2.2",
+    "RPA3.2",
+    "RPB1.2",
+    "RPB2.2"
+   ]
+  },
+  "DATA": {
+   "color": "T",
+   "ends": [
+    "UNO.D2",
+    "DS.yellow",
+    "RT.2"
+   ]
+  },
+  "PWM": {
+   "color": "I",
+   "ends": [
+    "UNO.D3",
+    "RA.1"
+   ]
+  },
+  "FX": {
+   "color": "I",
+   "ends": [
+    "RA.2",
+    "RB.1",
+    "C1.1"
+   ]
+  },
+  "FY": {
+   "color": "I",
+   "ends": [
+    "RB.2",
+    "C2.1",
+    "U1.3"
+   ]
+  },
+  "SINE": {
+   "color": "I",
+   "ends": [
+    "U1.1",
+    "U1.2",
+    "C1.2",
+    "CS1.1",
+    "CS2.1",
+    "CS3.1",
+    "RPA1.1",
+    "RPA2.1",
+    "RPA3.1"
+   ]
+  },
+  "VD": {
+   "color": "V",
+   "ends": [
+    "CS1.2",
+    "CS2.2",
+    "CS3.2",
+    "R1.1",
+    "UNO.A1"
+   ]
+  },
+  "NODE": {
+   "color": "V",
+   "ends": [
+    "R1.2",
+    "E1",
+    "UNO.A0"
+   ]
+  },
+  "VG": {
+   "color": "V",
+   "ends": [
+    "U1.7",
+    "U1.6",
+    "RPB1.1",
+    "RPB2.1",
+    "E4"
+   ]
+  },
+  "VREF": {
+   "color": "V",
+   "ends": [
+    "RV1.2",
+    "RV2a.1",
+    "CV.1",
+    "U1.5"
+   ]
+  },
+  "VR2": {
+   "color": "V",
+   "ends": [
+    "RV2a.2",
+    "RV2b.1"
+   ]
+  }
+ },
+ "parts": [
+  [
+   "RA",
+   "10 kΩ",
+   "resistor"
+  ],
+  [
+   "RB",
+   "10 kΩ",
+   "resistor"
+  ],
+  [
+   "C1",
+   "10 nF (103)",
+   "capacitor"
+  ],
+  [
+   "C2",
+   "4.7 nF (472)",
+   "capacitor"
+  ],
+  [
+   "RPA1",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "RPA2",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "RPA3",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "CS1",
+   "0.1 µF (104)",
+   "capacitor"
+  ],
+  [
+   "CS2",
+   "0.1 µF (104)",
+   "capacitor"
+  ],
+  [
+   "CS3",
+   "0.1 µF (104)",
+   "capacitor"
+  ],
+  [
+   "R1",
+   "330 Ω 1%",
+   "resistor"
+  ],
+  [
+   "CD",
+   "0.1 µF (104)",
+   "capacitor"
+  ],
+  [
+   "RPB1",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "RPB2",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "CV",
+   "0.1 µF (104)",
+   "capacitor"
+  ],
+  [
+   "RV1",
+   "10 kΩ",
+   "resistor"
+  ],
+  [
+   "RV2a",
+   "4.7 kΩ",
+   "resistor"
+  ],
+  [
+   "RV2b",
+   "1 kΩ",
+   "resistor"
+  ],
+  [
+   "RT",
+   "4.7 kΩ",
+   "resistor"
+  ]
+ ],
+ "holes": {
+  "U1.1": "e8",
+  "U1.2": "e9",
+  "U1.3": "e10",
+  "U1.4": "e11",
+  "U1.8": "f8",
+  "U1.7": "f9",
+  "U1.6": "f10",
+  "U1.5": "f11",
+  "RA.1": "b2",
+  "RA.2": "b5",
+  "RB.1": "c5",
+  "RB.2": "c10",
+  "C1.1": "d5",
+  "C1.2": "d8",
+  "C2.1": "a10",
+  "C2.2": "T-5",
+  "RPA1.1": "b9",
+  "RPA1.2": "T-6",
+  "RPA2.1": "c9",
+  "RPA2.2": "T-7",
+  "RPA3.1": "d9",
+  "RPA3.2": "T-9",
+  "CS1.1": "a14",
+  "CS1.2": "a16",
+  "CS2.1": "b14",
+  "CS2.2": "b16",
+  "CS3.1": "d14",
+  "CS3.2": "d16",
+  "R1.1": "c16",
+  "R1.2": "c19",
+  "CD.1": "i8",
+  "CD.2": "B-5",
+  "RPB1.1": "h9",
+  "RPB1.2": "B-6",
+  "RPB2.1": "i9",
+  "RPB2.2": "B-7",
+  "CV.1": "g11",
+  "CV.2": "B-8",
+  "RV1.1": "B+9",
+  "RV1.2": "h11",
+  "RV2a.1": "i11",
+  "RV2a.2": "i13",
+  "RV2b.1": "h13",
+  "RV2b.2": "B-10",
+  "RT.1": "B+17",
+  "RT.2": "g22",
+  "UNO.5V": "T+1",
+  "UNO.GND": "T-1",
+  "UNO.D3": "a2",
+  "UNO.A1": "e16",
+  "UNO.A0": "b19",
+  "E1": "a19",
+  "E4": "j9",
+  "UNO.D2": "i22",
+  "DS.yellow": "h22",
+  "DS.red": "B+15",
+  "DS.black": "B-15",
+  "LCD.VCC": "B+19",
+  "LCD.GND": "B-19"
+ },
+ "board_jumpers": [
+  [
+   "SINE",
+   "a8",
+   "a9",
+   "I"
+  ],
+  [
+   "SINE",
+   "c8",
+   "c14",
+   "I"
+  ],
+  [
+   "GND",
+   "a11",
+   "T-8",
+   "G"
+  ],
+  [
+   "5V",
+   "j8",
+   "B+5",
+   "P"
+  ],
+  [
+   "VG",
+   "g9",
+   "g10",
+   "V"
+  ],
+  [
+   "5V",
+   "T+2",
+   "B+2",
+   "P"
+  ],
+  [
+   "GND",
+   "T-2",
+   "B-2",
+   "G"
+  ]
+ ],
+ "external_leads": [
+  [
+   "UNO.5V",
+   "T+1"
+  ],
+  [
+   "UNO.GND",
+   "T-1"
+  ],
+  [
+   "UNO.D3",
+   "a2"
+  ],
+  [
+   "UNO.A1",
+   "e16"
+  ],
+  [
+   "UNO.A0",
+   "b19"
+  ],
+  [
+   "E1",
+   "a19"
+  ],
+  [
+   "E4",
+   "j9"
+  ],
+  [
+   "UNO.D2",
+   "i22"
+  ],
+  [
+   "DS.yellow",
+   "h22"
+  ],
+  [
+   "DS.red",
+   "B+15"
+  ],
+  [
+   "DS.black",
+   "B-15"
+  ],
+  [
+   "LCD.VCC",
+   "B+19"
+  ],
+  [
+   "LCD.GND",
+   "B-19"
+  ]
+ ],
+ "not_on_board": "LCD SDA → Arduino A4, LCD SCL → Arduino A5 (직접). 탐침: Arduino A2에 선 하나 (고장 찾을 때만)"
+}
