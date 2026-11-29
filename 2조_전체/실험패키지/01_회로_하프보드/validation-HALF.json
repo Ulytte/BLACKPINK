@@ -1,0 +1,14 @@
+{
+ "configuration": "HALF-Rev6",
+ "nets": 16,
+ "parts": 21,
+ "board_jumpers": 13,
+ "external_leads": 15,
+ "errors": [
+  "끊김: GND → ['B+', 'B-']",
+  "합선: GND ↔ 5V",
+  "점퍼 넷 이름 불일치: 5V j8-B+8 (실제 GND)",
+  "점퍼 넷 이름 불일치: 5V T+1-B+1 (실제 GND)"
+ ],
+ "scope": "연결(토폴로지)만 검사. 전기적 동작은 spice_from_wiring.py로 확인."
+}

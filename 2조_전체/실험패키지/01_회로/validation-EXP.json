@@ -1,7 +1,7 @@
 {
  "configuration": "EXP-Rev5.2",
  "nets": 19,
- "parts": 20,
+ "parts": 22,
  "board_jumpers": 28,
  "external_leads": 19,
  "errors": [

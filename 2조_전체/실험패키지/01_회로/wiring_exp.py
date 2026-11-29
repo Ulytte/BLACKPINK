@@ -14,6 +14,13 @@ N['VG']['ends']+=['RPB1.1','RPB2.1']
 N['GND']['ends']+=['RPA1.2','RPA2.2','RPA3.2','RPB1.2','RPB2.2']
 H.update({'RPA1.1':'b11','RPA1.2':'T-8','RPA2.1':'c11','RPA2.2':'T-7','RPA3.1':'a30','RPA3.2':'T-24',
           'RPB1.1':'g11','RPB1.2':'B-9','RPB2.1':'i11','RPB2.2':'B-7'})
+# 팀 보유품: 전해 10 µF 없음 → CS = 104 × 3 병렬, CV = 104
+for p in d['parts']:
+    if p[0]=='CS': p[1]='0.1 µF (104)'; p[2]='capacitor'
+    if p[0]=='CV': p[1]='0.1 µF (104)'; p[2]='capacitor'
+d['parts']+= [['CS2','0.1 µF (104)','capacitor'],['CS3','0.1 µF (104)','capacitor']]
+N['SINE']['ends']+=['CS2.1','CS3.1']; N['VD']['ends']+=['CS2.2','CS3.2']
+H.update({'CS2.1':'d30','CS2.2':'b32','CS3.1':'e30','CS3.2':'e32'})
 # (Rev 5.2) 사각파 회로는 팀 결정으로 제외 — 사인파 + 구리만
 # --- 버튼: 가운데 홈에 걸침 (20행·22행). D7(내부 풀업) ↔ GND
 d['parts'].append(['SW','택트 스위치','button'])
