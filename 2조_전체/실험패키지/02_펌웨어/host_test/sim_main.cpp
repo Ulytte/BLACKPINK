@@ -101,7 +101,7 @@ int main(){
     std::string A=a,B=b;
     if(A=="set"){ char k[16]; double v=0; char s[16]={0}; sscanf(b,"%15s %15s",k,s); v=atof(s); std::string K=k;
       if(K=="R")R20=v; else if(K=="T")Tpaste=v; else if(K=="alphaT")alphaT=v; else if(K=="noise")noiseLSB=v; else if(K=="hum")hum=v;
-      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="cuf")cuF=v; else if(K=="r1")R1t=v;
+      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="cuf")cuF=v; else if(K=="cs")CS=v; else if(K=="r1")R1t=v;
       else if(K=="clip"){ std::string S=s; clip= S=="sine"?1: S=="sq"?2:0; } }
     else if(A=="cmd"){ for(char c: B) inq.push_back(c); inq.push_back('\n'); pump(); }
     else if(A=="press"){ int ms=atoi(b); btnUntil=millis()+ms; while(millis()<(unsigned long)btnUntil){ loop(); advance(1000);} for(int k=0;k<3;k++){loop();advance(1000);} }
