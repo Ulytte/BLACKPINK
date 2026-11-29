@@ -12,7 +12,7 @@ void setup(); void loop();
 // ---------- 모델 파라미터 ----------
 double R20=200, Tpaste=20, alphaT=0.02, R1t=330, RQt=330, noiseLSB=1, hum=0, CS=10e-6, Cdl=40e-6, Rlk=100e3, VG=1.813;
 double rH9=28,rL9=24,rH8=29,rL8=23;   // 핀 출력저항 (D8을 일부러 조금 다르게)
-int clip=1;   // 0 none 1 sine 2 square
+int clip=1; std::string probeAt="none";   // 0 none 1 sine 2 square
 bool dsPresent=true; long btnUntil=-1;
 // ---------- 상태 ----------
 double T_us=0, nextTick=16, f1=2.11, f2=2.11, vcs=2.11-1.813, vdl=0, vdlq=0;
@@ -53,7 +53,10 @@ void delayMicroseconds(unsigned int us){ advance(us); }
 void noInterrupts(){ updTCNT(); } void interrupts(){}
 int analogRead(uint8_t ch){
   advance(12); V o=node(); double v=0, h=hum*sin(2*PI*60*T_us*1e-6);
-  switch(ch){case A0:v=o.vn+h;break;case A1:v=o.vd;break;case A2:v=o.v9;break;case A3:v=o.v1+(clip==2?h:0);break;}
+  switch(ch){case A0:v=o.vn+h;break;case A1:v=o.vd;break;case A2:{ double vb=std::min(std::max(f2,0.02),3.5);
+    if(probeAt=="pwm") v=(std::uniform_real_distribution<double>(0,1)(rng) < OCR2B/256.0)?5:0;
+    else if(probeAt=="filt") v=f2; else if(probeAt=="out") v=vb; else if(probeAt=="vd") v=o.vd; else if(probeAt=="node") v=o.vn;
+    else if(probeAt=="vg") v=VG; else if(probeAt=="5v") v=5; else if(probeAt=="gnd") v=0; else v=o.v9; break; }case A3:v=o.v1+(clip==2?h:0);break;}
   double c=v/5*1023+noiseLSB*g(rng); int k=(int)lround(c); k=k<0?0:k>1023?1023:k;
   advance(100); return k;
 }
@@ -101,7 +104,7 @@ int main(){
     std::string A=a,B=b;
     if(A=="set"){ char k[16]; double v=0; char s[16]={0}; sscanf(b,"%15s %15s",k,s); v=atof(s); std::string K=k;
       if(K=="R")R20=v; else if(K=="T")Tpaste=v; else if(K=="alphaT")alphaT=v; else if(K=="noise")noiseLSB=v; else if(K=="hum")hum=v;
-      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="cuf")cuF=v; else if(K=="cs")CS=v; else if(K=="r1")R1t=v;
+      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="cuf")cuF=v; else if(K=="cs")CS=v; else if(K=="probe")probeAt=s; else if(K=="r1")R1t=v;
       else if(K=="clip"){ std::string S=s; clip= S=="sine"?1: S=="sq"?2:0; } }
     else if(A=="cmd"){ for(char c: B) inq.push_back(c); inq.push_back('\n'); pump(); }
     else if(A=="press"){ int ms=atoi(b); btnUntil=millis()+ms; while(millis()<(unsigned long)btnUntil){ loop(); advance(1000);} for(int k=0;k<3;k++){loop();advance(1000);} }

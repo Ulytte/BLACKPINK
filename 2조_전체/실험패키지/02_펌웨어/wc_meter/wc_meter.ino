@@ -370,6 +370,34 @@ void doReference(uint8_t m) {
   snprintf(l, 17, "sd %s saved", b); lcdLine(1, l);
 }
 
+// =====================================================================
+//  탐침(멀티미터 대용): A2에 꽂은 선 끝의 DC 전압과 사인파(977 Hz) 진폭
+//  사인 출력을 켠 채로 재서 "사인파가 어디까지 오는지" 찾는 데 씀
+// =====================================================================
+void doProbe() {
+  Acc P; accClear(P);
+  int mn = 1023, mx = 0;
+  sineStart();
+  delay(60);
+  uint16_t lfsr = 0xACE1;
+  for (uint16_t i = 0; i < 1200; i++) {
+    uint8_t k = phase256(); int x = analogRead(A2); accAdd(P, x, k);
+    if (x < mn) mn = x; if (x > mx) mx = x;
+    lfsr = (lfsr >> 1) ^ (-(lfsr & 1u) & 0xB400u);
+    delayMicroseconds(lfsr & 15);
+  }
+  sineStop();
+  float a = 0, b = 0;
+  float amp = accSolve(P, a, b) ? sqrt(a * a + b * b) * 5.0 / 1023.0 : NAN;
+  float dc = (float)P.sx / P.n * 5.0 / 1023.0;
+  Serial.print(F("PROBE,A2,DC=")); pf(dc, 3); Serial.print(F("V,사인진폭=")); pf(amp, 3);
+  Serial.print(F("V,최소=")); pf(mn * 5.0 / 1023.0, 2); Serial.print(F("V,최대=")); pf(mx * 5.0 / 1023.0, 2); Serial.println(F("V"));
+  char l1[17], l2[17], t1[8], t2[8];
+  dtostrf(dc, 5, 2, t1); dtostrf(amp, 5, 2, t2);
+  snprintf(l1, 17, "PROBE DC%sV", t1); snprintf(l2, 17, "sine %sV", t2);
+  lcdLine(0, l1); lcdLine(1, l2);
+}
+
 void doTemp() {
   lcdLine(0, "Reading temp..."); lcdLine(1, "");
   float t = readTempC();
@@ -393,6 +421,7 @@ void info() {
 void help() {
   Serial.println(F("# ---- 명령 (입력 후 Enter) ----"));
   Serial.println(F("# s          사인파 측정 (집게: E1·E4)"));
+  Serial.println(F("# p          탐침: A2에 꽂은 선 끝의 DC·사인 진폭 (고장 찾기용)"));
   Serial.println(F("# c          구리테이프 비접촉 측정 (구리 집게 d2·d8, 결과 = 주파수 Hz)"));
   Serial.println(F("# t          온도 측정 (센서를 페이스트에 넣은 상태에서)"));
   Serial.println(F("# w          물 넣은 순간 표시 (경과 시간 기록 시작)"));
@@ -411,6 +440,7 @@ void handle(char *s) {
   char *arg = strchr(s, ' '); if (arg) { *arg++ = 0; while (*arg == ' ') arg++; }
   if (!strcmp(s, "s")) doMeasure(0);
   else if (!strcmp(s, "c")) doMeasure(1);
+  else if (!strcmp(s, "p")) doProbe();
   else if (!strcmp(s, "t")) doTemp();
   else if (!strcmp(s, "w")) { waterMs = millis(); head(F("WATER")); Serial.println(F("0")); lcdLine(0, "Water t=0 set"); }
   else if (!strcmp(s, "l") && arg) { strncpy(label, arg, 16); label[16] = 0; for (char *p = label; *p; p++) if (*p == ',') *p = '_'; Serial.print(F("# label=")); Serial.println(label); lcdLine(1, label); }
