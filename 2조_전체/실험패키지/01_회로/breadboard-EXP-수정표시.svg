@@ -1247,8 +1247,12 @@
 <circle cx="1086" cy="226" r="13" fill="none" stroke="#e60000" stroke-width="4"/>
 <rect x="1048" y="240" width="76" height="22" rx="4" fill="#e60000"/><text x="1086" y="257" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">보드 T-19</text>
 <circle cx="1056" cy="296" r="17" fill="#e60000"/><text x="1056" y="303" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="158" y="260" width="176" height="272" rx="8" fill="#9aa0a6" opacity=".72"/>
+<line x1="158" y1="260" x2="334" y2="532" stroke="#555" stroke-width="5"/><line x1="334" y1="260" x2="158" y2="532" stroke="#555" stroke-width="5"/>
+<rect x="146.0" y="374.0" width="200" height="44" rx="6" fill="#333"/><text x="246.0" y="404.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">구리 회로: 안 꽂음</text>
 <rect x="150" y="900" width="1560" height="235" rx="10" fill="#fff8c4" stroke="#e6c200" stroke-width="2"/>
-<text x="172" y="1124" font-size="18" font-weight="700" fill="#e60000">빨간 꼬리표 = 네 보드에 인쇄된 번호 (도면 숫자 n → 보드 64−n, 레일 51−n). LM358 1번 핀 줄에 54가 적혀 있으면 맞는 것</text>
+<text x="172" y="1124" font-size="18" font-weight="700" fill="#e60000">회색 X = 구리 회로(74HC14·RF·CD2·점퍼 23~28·D5·D6·구리 집게) 안 꽂아도 됨. 위 레일의 5V·GND·온도센서·LCD 선은 꼭 꽂기</text>
+<text x="172" y="1098" font-size="18" font-weight="700" fill="#e60000">빨간 꼬리표 = 네 보드에 인쇄된 번호 (도면 숫자 n → 보드 64−n, 레일 51−n). LM358 1번 핀 줄에 54가 적혀 있으면 맞는 것</text>
 <circle cx="182" cy="928" r="15" fill="#e60000"/><text x="182" y="935" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">1</text>
 <text x="210" y="935" font-size="20" font-weight="700" fill="#222">LM358 전원 경로 (이번에 끊겼던 곳)</text>
 <text x="700" y="935" font-size="18" fill="#333">보드 기준: T+1→B+1, B+25↔B+26, i54→B+43 (빨간 + 레일끼리). 탐침 h54 ≈ 5 V면 OK</text>
