@@ -885,7 +885,7 @@
 <text x="1638" y="548" font-size="11" fill="#777" text-anchor="middle" font-weight="400">63</text>
 <rect x="354" y="362" width="96" height="68" rx="4" fill="#1c1c1c"/>
 <path d="M354 387.0 A9 9 0 0 1 354 405.0" fill="#f4f1e8"/>
-<text x="332" y="418.0" font-size="15" fill="#111" text-anchor="end" font-weight="700">LM358</text>
+<text x="460" y="402.0" font-size="15" fill="#111" text-anchor="start" font-weight="700">LM358</text>
 <text x="366" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">1</text>
 <text x="390" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">2</text>
 <text x="414" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">3</text>
@@ -894,7 +894,24 @@
 <text x="414" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">6</text>
 <text x="390" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">7</text>
 <text x="366" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">8</text>
-<text x="340" y="398.0" font-size="12" fill="#c0392b" text-anchor="end" font-weight="700">칩 홈 ◀</text>
+<rect x="162" y="362" width="168" height="68" rx="4" fill="#1c1c1c"/>
+<path d="M162 387.0 A9 9 0 0 1 162 405.0" fill="#f4f1e8"/>
+<text x="140" y="418.0" font-size="15" fill="#111" text-anchor="end" font-weight="700">74HC14</text>
+<text x="174" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">1</text>
+<text x="198" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">2</text>
+<text x="222" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">3</text>
+<text x="246" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">4</text>
+<text x="270" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">5</text>
+<text x="294" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">6</text>
+<text x="318" y="390" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">7</text>
+<text x="318" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">8</text>
+<text x="294" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">9</text>
+<text x="270" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">10</text>
+<text x="246" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">11</text>
+<text x="222" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">12</text>
+<text x="198" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">13</text>
+<text x="174" y="410" font-size="12" fill="#ffd54f" text-anchor="middle" font-weight="700">14</text>
+<text x="148" y="398.0" font-size="12" fill="#c0392b" text-anchor="end" font-weight="700">칩 홈 ◀</text>
 <line x1="726" y1="200" x2="750" y2="276" stroke="#888" stroke-width="2.5"/>
 <rect x="725.0" y="232.0" width="26" height="12" rx="5" fill="#e3c493" stroke="#6b5a3a" transform="rotate(72.47443162627712 738.0 238.0)"/>
 <circle cx="726" cy="200" r="4.5" fill="#888"/>
@@ -989,6 +1006,16 @@
 <text x="836" y="448.0" font-size="12" fill="#5a3d00" text-anchor="end" font-weight="700">RQ 330 Ω 1%</text>
 <rect x="596" y="362" width="68" height="68" rx="4" fill="#333"/><circle cx="630.0" cy="396.0" r="12" fill="#999"/>
 <text x="630.0" y="356" font-size="12" fill="#333" text-anchor="middle" font-weight="700">버튼 SW</text>
+<line x1="174" y1="276" x2="198" y2="276" stroke="#888" stroke-width="2.5"/>
+<rect x="178.0" y="270.0" width="16.0" height="12" rx="5" fill="#e3c493" stroke="#6b5a3a" transform="rotate(0.0 186.0 276.0)"/>
+<circle cx="174" cy="276" r="4.5" fill="#888"/>
+<circle cx="198" cy="276" r="4.5" fill="#888"/>
+<text x="164" y="280.0" font-size="12" fill="#5a3d00" text-anchor="end" font-weight="700">RF 1 MΩ</text>
+<line x1="174" y1="492" x2="198" y2="570" stroke="#888" stroke-width="2.5"/>
+<rect x="173.0" y="525.0" width="26" height="12" rx="5" fill="#f2d35b" stroke="#6b5a3a" transform="rotate(72.89727103094764 186.0 531.0)"/>
+<circle cx="174" cy="492" r="4.5" fill="#888"/>
+<circle cx="198" cy="570" r="4.5" fill="#888"/>
+<text x="200.0" y="531.0" font-size="12" fill="#5a3d00" text-anchor="middle" font-weight="700" transform="rotate(-90 200.0 531.0)">CD2 0.1 µF (104)</text>
 <path d="M870 200 Q894.0 208.64 918 200" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round" opacity=".9"/>
 <circle cx="870" cy="200" r="4" fill="#d62728" stroke="#fff"/>
 <circle cx="918" cy="200" r="4" fill="#d62728" stroke="#fff"/>
@@ -1077,6 +1104,33 @@
 <circle cx="654" cy="276" r="4" fill="#222222" stroke="#fff"/>
 <circle cx="654" cy="226" r="4" fill="#222222" stroke="#fff"/>
 <circle cx="657.78" cy="260.99999999999994" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="657.78" y="264.99999999999994" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">22</text>
+<path d="M198 300 Q210.0 304.32 222 300" fill="none" stroke="#2e8b57" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="198" cy="300" r="4" fill="#2e8b57" stroke="#fff"/>
+<circle cx="222" cy="300" r="4" fill="#2e8b57" stroke="#fff"/>
+<circle cx="205.19999999999996" cy="301.8144" r="9" fill="#fff" stroke="#2e8b57" stroke-width="1.5"/><text x="205.19999999999996" y="305.8144" font-size="10" fill="#2e8b57" text-anchor="middle" font-weight="700">23</text>
+<path d="M270 276 Q279.0 251.0 270 226" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="270" cy="276" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="270" cy="226" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="273.78" cy="260.99999999999994" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="273.78" y="264.99999999999994" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">24</text>
+<path d="M318 276 Q339.0 255.32 342 226" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="318" cy="276" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="342" cy="226" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="328.97999999999996" cy="262.8144" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="328.97999999999996" y="266.8144" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">25</text>
+<path d="M198 468 Q191.64 523.32 222 570" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="198" cy="468" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="222" cy="570" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="197.48879999999997" cy="500.4144" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="197.48879999999997" y="504.4144" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">26</text>
+<path d="M246 468 Q239.64 523.32 270 570" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="246" cy="468" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="270" cy="570" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="245.48879999999997" cy="500.4144" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="245.48879999999997" y="504.4144" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">27</text>
+<path d="M294 468 Q275.64 519.0 294 570" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<circle cx="294" cy="468" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="294" cy="570" r="4" fill="#222222" stroke="#fff"/>
+<circle cx="286.2887999999999" cy="498.59999999999997" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="286.2887999999999" y="502.59999999999997" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">28</text>
+<polyline points="174,348 174,166 174,146 174,138" fill="none" stroke="#2e8b57" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="174" cy="348" r="5" fill="#2e8b57" stroke="#fff"/>
+<text x="179" y="132" font-size="14" fill="#2e8b57" text-anchor="start" font-weight="700" transform="rotate(-90 179 132)">구리 집게 A</text>
 <polyline points="198,200 198,166 198,146 198,138" fill="none" stroke="#d62728" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="198" cy="200" r="5" fill="#d62728" stroke="#fff"/>
 <text x="203" y="132" font-size="14" fill="#d62728" text-anchor="start" font-weight="700" transform="rotate(-90 203 132)">Arduino 5V</text>
@@ -1095,9 +1149,18 @@
 <polyline points="246,226 246,166 318,146 318,138" fill="none" stroke="#222222" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="246" cy="226" r="5" fill="#222222" stroke="#fff"/>
 <text x="323" y="132" font-size="14" fill="#222222" text-anchor="start" font-weight="700" transform="rotate(-90 323 132)">LCD GND</text>
+<polyline points="246,276 246,166 342,146 342,138" fill="none" stroke="#2e8b57" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="246" cy="276" r="5" fill="#2e8b57" stroke="#fff"/>
+<text x="347" y="132" font-size="14" fill="#2e8b57" text-anchor="start" font-weight="700" transform="rotate(-90 347 132)">Arduino D5</text>
+<polyline points="318,348 318,166 366,146 366,138" fill="none" stroke="#222222" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="318" cy="348" r="5" fill="#222222" stroke="#fff"/>
+<text x="371" y="132" font-size="14" fill="#222222" text-anchor="start" font-weight="700" transform="rotate(-90 371 132)">구리 집게 B</text>
 <polyline points="606,276 606,166 606,146 606,138" fill="none" stroke="#d4a017" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="606" cy="276" r="5" fill="#d4a017" stroke="#fff"/>
 <text x="611" y="132" font-size="14" fill="#d4a017" text-anchor="start" font-weight="700" transform="rotate(-90 611 132)">Arduino D7</text>
+<polyline points="174,516 174,616 174,636 174,644" fill="none" stroke="#d62728" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="174" cy="516" r="5" fill="#d62728" stroke="#fff"/>
+<text x="179" y="650" font-size="14" fill="#d62728" text-anchor="end" font-weight="700" transform="rotate(-90 179 650)">Arduino D6</text>
 <polyline points="846,492 846,616 846,636 846,644" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="846" cy="492" r="5" fill="#e67e22" stroke="#fff"/>
 <text x="851" y="650" font-size="14" fill="#e67e22" text-anchor="end" font-weight="700" transform="rotate(-90 851 650)">Arduino A2</text>

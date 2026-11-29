@@ -8,6 +8,7 @@
 //   D9  사각: 구동 (+)                    D8  사각: 귀환 (−)
 //   A2  사각: RQ 위쪽(D9 쪽)              A3  사각: 전극 쪽 노드
 //   D2  DS18B20 (4.7 kΩ 풀업)             D7  버튼 (GND로, 내부 풀업)
+//   D6  74HC14 전원 (구리 측정 때만 HIGH)  D5  구리 RC 발진 주파수 (Timer1 T1 입력)
 //   A4/A5  I2C LCD 16x2 (주소 자동 탐색, 없어도 동작)
 //
 //  시리얼 115200, 줄 끝 "새 줄(LF)". 'h' 입력하면 명령 목록.
@@ -30,7 +31,8 @@ const uint16_t SQ_HALF   = 500;     // 반주기 [µs]
 const uint8_t  REPS      = 3;       // 1회 측정 = 3번 반복의 중앙값
 const uint8_t  REF_N     = 5;       // 기준 저장 시 측정 횟수
 
-const uint8_t PIN_DS = 2, PIN_BTN = 7, PIN_SQ_DRV = 9, PIN_SQ_RET = 8, PIN_PWM = 3;
+const uint8_t PIN_DS = 2, PIN_BTN = 7, PIN_SQ_DRV = 9, PIN_SQ_RET = 8, PIN_PWM = 3, PIN_CU_PWR = 6;
+const uint16_t CU_GATE_MS = 500;    // 구리: 주파수 세는 시간 (1회)
 
 // ---------------- 설정 (EEPROM 저장) ----------------
 struct Settings {
@@ -39,11 +41,11 @@ struct Settings {
   float r1;           // 사인 기준저항 실측값 [Ω]
   float rq;           // 사각 기준저항 실측값 [Ω]
   float sig;          // 판정에 쓸 σ [Ω] (0이면 기준 반복 σ만 사용)
-  float refMean[2];   // [0]=사인 [1]=사각, 20 °C 환산 기준값
-  float refSD[2];
-  uint8_t refN[2];
+  float refMean[3];   // [0]=사인 [1]=사각 (20 °C 환산 Ω) [2]=구리 (Hz, 보정 없음)
+  float refSD[3];
+  uint8_t refN[3];
 };
-const uint16_t MAGIC = 0x2C05;
+const uint16_t MAGIC = 0x2C06;
 Settings S;
 
 // ---------------- 상태 ----------------
@@ -70,7 +72,7 @@ volatile uint8_t idx = 0;
 char label[17] = "-";
 float lastT = NAN; unsigned long lastTms = 0;
 long  waterMs = -1;                    // 물 넣은 시각 (w 명령)
-uint8_t mode = 0;                      // 0 사인, 1 사각 (버튼이 쓰는 모드)
+uint8_t mode = 0;                      // 0 사인, 1 사각, 2 구리 (버튼이 쓰는 모드)
 bool lcdOK = false; uint8_t lcdAddr = 0;
 
 // =====================================================================
@@ -198,6 +200,36 @@ Rep measureSquare() {
 }
 
 // =====================================================================
+//  구리테이프 비접촉 RC (74HC14) : D6로 전원, D5 펄스를 Timer1으로 셈
+// =====================================================================
+volatile uint16_t t1ovf = 0;
+ISR(TIMER1_OVF_vect) { t1ovf++; }
+
+Rep measureCu() {
+  Rep R = {NAN, NAN, NAN, NAN, NULL};
+  sineStop();
+  digitalWrite(PIN_CU_PWR, HIGH); pinMode(PIN_CU_PWR, OUTPUT);
+  delay(100);                                   // 칩 전원·발진 안정화
+  TCCR1A = 0; TCCR1B = 0; TCNT1 = 0; t1ovf = 0; TIFR1 = _BV(TOV1); TIMSK1 = _BV(TOIE1);
+  unsigned long t0 = micros();
+  TCCR1B = _BV(CS12) | _BV(CS11) | _BV(CS10);   // D5(T1) 상승 엣지로 셈
+  delay(CU_GATE_MS);
+  TCCR1B = 0;
+  unsigned long dt = micros() - t0;
+  noInterrupts();
+  uint32_t n = ((uint32_t)t1ovf << 16) | TCNT1;
+  if ((TIFR1 & _BV(TOV1)) && TCNT1 < 32768) n += 65536UL;
+  interrupts();
+  TIMSK1 = 0;
+  digitalWrite(PIN_CU_PWR, LOW);                // 측정 끝나면 칩 전원 끔
+  R.z = n * 1e6 / (float)dt;                    // 주파수 [Hz]
+  R.aux1 = n; R.aux2 = dt / 1000.0;
+  if (n < 50) { R.warn = F("구리 발진 없음: 74HC14 방향·D6 전원선·RF 1 MΩ·D5 선 확인"); R.z = NAN; }
+  else if (R.z > 1.5e6) { R.warn = F("구리 주파수 비정상(너무 높음): 구리 A 집게(d2)·RF 확인"); R.z = NAN; }
+  return R;
+}
+
+// =====================================================================
 //  DS18B20 (1-Wire, D2)
 // =====================================================================
 #ifndef HOST_TEST
@@ -279,7 +311,7 @@ void lcdLine(uint8_t row, const char *s) {
 // =====================================================================
 void defaults() {
   S.magic = MAGIC; S.alpha = 0.020; S.r1 = 330.0; S.rq = 330.0; S.sig = 0;
-  for (uint8_t m = 0; m < 2; m++) { S.refMean[m] = NAN; S.refSD[m] = NAN; S.refN[m] = 0; }
+  for (uint8_t m = 0; m < 3; m++) { S.refMean[m] = NAN; S.refSD[m] = NAN; S.refN[m] = 0; }
 }
 void save() { EEPROM.put(0, S); }
 void load() { EEPROM.get(0, S); if (S.magic != MAGIC) { defaults(); save(); } }
@@ -291,6 +323,9 @@ void pf(float v, uint8_t d) { if (isnan(v)) Serial.print(F("nan")); else Serial.
 void head(const __FlashStringHelper *tag) { Serial.print(tag); Serial.print(','); Serial.print(millis()); Serial.print(','); Serial.print(label); Serial.print(','); }
 float tMin() { return waterMs < 0 ? NAN : (millis() - (unsigned long)waterMs) / 60000.0; }
 float corr20(float z) { return isnan(lastT) ? NAN : z * (1.0 + S.alpha * (lastT - 20.0)); }
+// 구리(주파수)는 온도 보정 안 함
+float corrM(uint8_t m, float z) { return m == 2 ? z : corr20(z); }
+const __FlashStringHelper *modeName(uint8_t m) { return m == 2 ? F("CU") : m ? F("SQ") : F("SINE"); }
 
 float median3(float a, float b, float c) {
   if (a > b) { float t = a; a = b; b = t; }
@@ -303,9 +338,9 @@ float median3(float a, float b, float c) {
 float measureSet(uint8_t m, bool quiet) {
   float z[REPS]; uint8_t ok = 0;
   for (uint8_t r = 0; r < REPS; r++) {
-    Rep R = m ? measureSquare() : measureSine();
+    Rep R = m == 2 ? measureCu() : m ? measureSquare() : measureSine();
     if (!quiet) {
-      head(F("REP")); Serial.print(m ? F("SQ") : F("SINE")); Serial.print(','); Serial.print(r + 1); Serial.print(',');
+      head(F("REP")); Serial.print(modeName(m)); Serial.print(','); Serial.print(r + 1); Serial.print(',');
       pf(R.z, 2); Serial.print(','); pf(R.aux1, 3); Serial.print(','); pf(R.aux2, 3); Serial.print(','); pf(R.aux3, 3); Serial.println();
     }
     if (R.warn) { head(F("WARN")); Serial.println(R.warn); return NAN; }
@@ -318,8 +353,13 @@ float measureSet(uint8_t m, bool quiet) {
 void showLCD(uint8_t m, float z, float z20, float zs, bool judged) {
   char l1[17], l2[17], a[8], b[8];
   dtostrf(z, 6, 1, a); dtostrf(isnan(lastT) ? 0 : lastT, 4, 1, b);
-  snprintf(l1, 17, "%s Z%s T%s", m ? "SQ" : "SI", a, isnan(lastT) ? "--" : b);
-  if (isnan(z20)) snprintf(l2, 17, "Z20 ? (t cmd)");
+  if (m == 2) { dtostrf(z / 1000.0, 7, 2, a); snprintf(l1, 17, "CU %skHz", a); }
+  else snprintf(l1, 17, "%s Z%s T%s", m ? "SQ" : "SI", a, isnan(lastT) ? "--" : b);
+  if (m == 2) {
+    if (judged) { dtostrf(zs, 5, 1, b); snprintf(l2, 17, "%s z=%ss", fabs(zs) >= 3 ? "ABN" : "OK ", b); }
+    else snprintf(l2, 17, "no REF (ref c)");
+  }
+  else if (isnan(z20)) snprintf(l2, 17, "Z20 ? (t cmd)");
   else {
     dtostrf(z20, 6, 1, a);
     if (judged) { dtostrf(zs, 4, 1, b); snprintf(l2, 17, "%s %s %ss", a, fabs(zs) >= 3 ? "ABN" : "OK ", b); }
@@ -330,17 +370,17 @@ void showLCD(uint8_t m, float z, float z20, float zs, bool judged) {
 
 void doMeasure(uint8_t m) {
   mode = m;
-  lcdLine(0, m ? "Square measuring" : "Sine measuring"); lcdLine(1, "");
+  lcdLine(0, m == 2 ? "Copper measuring" : m ? "Square measuring" : "Sine measuring"); lcdLine(1, "");
   float z = measureSet(m, false);
-  if (isnan(z)) { lcdLine(0, "ERROR - see PC"); lcdLine(1, m ? "check Q1/Q4" : "check E1/E4"); return; }
-  float z20 = corr20(z);
+  if (isnan(z)) { lcdLine(0, "ERROR - see PC"); lcdLine(1, m == 2 ? "check 74HC14/D6" : m ? "check Q1/Q4" : "check E1/E4"); return; }
+  float z20 = corrM(m, z);
   float zs = NAN; bool judged = false;
   if (S.refN[m] > 0 && !isnan(z20)) {
-    float sg = S.refSD[m]; if (S.sig > sg) sg = S.sig;
+    float sg = S.refSD[m]; if (m != 2 && S.sig > sg) sg = S.sig;   // sig는 Ω 단위라 사인·사각에만
     if (sg > 0) { zs = (z20 - S.refMean[m]) / sg; judged = true; }
   }
   if (!isnan(lastT) && millis() - lastTms > 300000UL) { head(F("WARN")); Serial.println(F("온도 측정이 5분 넘게 지났음: t 명령으로 다시 재기")); }
-  head(F("MEAS")); Serial.print(m ? F("SQ") : F("SINE")); Serial.print(',');
+  head(F("MEAS")); Serial.print(modeName(m)); Serial.print(',');
   pf(tMin(), 2); Serial.print(','); pf(z, 2); Serial.print(','); pf(lastT, 2); Serial.print(',');
   pf(z20, 2); Serial.print(','); pf(zs, 2); Serial.print(',');
   Serial.println(judged ? (fabs(zs) >= 3 ? F("ABNORMAL") : F("NORMAL")) : F("NOREF"));
@@ -349,21 +389,21 @@ void doMeasure(uint8_t m) {
 
 void doReference(uint8_t m) {
   mode = m;
-  if (isnan(lastT)) { head(F("WARN")); Serial.println(F("기준 저장 전에 t 로 온도부터 재기")); return; }
-  lcdLine(0, "Saving REF..."); lcdLine(1, m ? "square x5" : "sine x5");
+  if (isnan(lastT) && m != 2) { head(F("WARN")); Serial.println(F("기준 저장 전에 t 로 온도부터 재기")); return; }
+  lcdLine(0, "Saving REF..."); lcdLine(1, m == 2 ? "copper x5" : m ? "square x5" : "sine x5");
   float v[REF_N]; float sum = 0;
   for (uint8_t i = 0; i < REF_N; i++) {
     float z = measureSet(m, true);
     if (isnan(z)) { lcdLine(0, "REF failed"); return; }
-    v[i] = corr20(z); sum += v[i];
-    head(F("REFREP")); Serial.print(m ? F("SQ") : F("SINE")); Serial.print(','); Serial.print(i + 1); Serial.print(','); pf(v[i], 2); Serial.println();
+    v[i] = corrM(m, z); sum += v[i];
+    head(F("REFREP")); Serial.print(modeName(m)); Serial.print(','); Serial.print(i + 1); Serial.print(','); pf(v[i], 2); Serial.println();
   }
   float mean = sum / REF_N, ss = 0;
   for (uint8_t i = 0; i < REF_N; i++) ss += (v[i] - mean) * (v[i] - mean);
   S.refMean[m] = mean; S.refSD[m] = sqrt(ss / (REF_N - 1)); S.refN[m] = REF_N; save();
-  head(F("REF")); Serial.print(m ? F("SQ") : F("SINE")); Serial.print(','); pf(mean, 2); Serial.print(','); pf(S.refSD[m], 3); Serial.println();
+  head(F("REF")); Serial.print(modeName(m)); Serial.print(','); pf(mean, 2); Serial.print(','); pf(S.refSD[m], 3); Serial.println();
   char l[17], a[8], b[8]; dtostrf(mean, 6, 1, a); dtostrf(S.refSD[m], 4, 2, b);
-  snprintf(l, 17, "REF%s %s", m ? "Q" : "S", a); lcdLine(0, l);
+  snprintf(l, 17, "REF%s %s", m == 2 ? "C" : m ? "Q" : "S", a); lcdLine(0, l);
   snprintf(l, 17, "sd %s saved", b); lcdLine(1, l);
 }
 
@@ -379,9 +419,9 @@ void doTemp() {
 void info() {
   Serial.print(F("# 설정: alpha=")); pf(S.alpha, 4); Serial.print(F(" r1=")); pf(S.r1, 2); Serial.print(F(" rq=")); pf(S.rq, 2);
   Serial.print(F(" sig=")); pf(S.sig, 3); Serial.print(F(" label=")); Serial.println(label);
-  for (uint8_t m = 0; m < 2; m++) {
-    Serial.print(m ? F("# 기준(사각) ") : F("# 기준(사인) "));
-    if (S.refN[m]) { pf(S.refMean[m], 2); Serial.print(F(" ± ")); pf(S.refSD[m], 3); Serial.println(F(" Ω (20 °C 환산)")); }
+  for (uint8_t m = 0; m < 3; m++) {
+    Serial.print(m == 2 ? F("# 기준(구리) ") : m ? F("# 기준(사각) ") : F("# 기준(사인) "));
+    if (S.refN[m]) { pf(S.refMean[m], 2); Serial.print(F(" ± ")); pf(S.refSD[m], 3); Serial.println(m == 2 ? F(" Hz") : F(" Ω (20 °C 환산)")); }
     else Serial.println(F("없음"));
   }
   Serial.print(F("# LCD ")); if (lcdOK) { Serial.print(F("0x")); Serial.println(lcdAddr, HEX); } else Serial.println(F("없음"));
@@ -391,16 +431,17 @@ void help() {
   Serial.println(F("# ---- 명령 (입력 후 Enter) ----"));
   Serial.println(F("# s          사인파 측정 (집게: E1·E4)"));
   Serial.println(F("# q          사각파 측정 (집게: Q1·Q4)"));
+  Serial.println(F("# c          구리테이프 비접촉 측정 (구리 집게 d2·d8, 결과 = 주파수 Hz)"));
   Serial.println(F("# t          온도 측정 (센서를 페이스트에 넣은 상태에서)"));
   Serial.println(F("# w          물 넣은 순간 표시 (경과 시간 기록 시작)"));
   Serial.println(F("# l 이름     시료 이름 (예: l W050-B1)"));
-  Serial.println(F("# ref s      사인 기준 저장 (5번 측정)   ref q  사각 기준 저장"));
+  Serial.println(F("# ref s      사인 기준 저장 (5번 측정)   ref q 사각 / ref c 구리"));
   Serial.println(F("# sig 4.0    판정 σ[Ω] 직접 지정 (분석에서 구한 σ_배합)"));
   Serial.println(F("# alpha 0.02 온도계수   r1 329.5 / rq 330.2  기준저항 실측값"));
   Serial.println(F("# info       설정 보기   reset  설정 초기화"));
   Serial.println(F("# 버튼: 짧게 = 측정(마지막 모드), 1.5초 이상 = 기준 저장"));
   Serial.println(F("#COLS MEAS,ms,label,mode,t_min,Z,T_C,Z20,zscore,judge"));
-  Serial.println(F("#COLS REP,ms,label,mode,rep,Z,aux1,aux2,aux3  (SINE: 위상deg,Z_rms,Vd_amp / SQ: S9_V,S1_V,-)"));
+  Serial.println(F("#COLS REP,ms,label,mode,rep,Z,aux1,aux2,aux3  (SINE: 위상deg,Z_rms,Vd_amp / SQ: S9_V,S1_V,- / CU: Z=주파수Hz, 펄스수, 게이트ms)"));
 }
 
 void handle(char *s) {
@@ -408,10 +449,11 @@ void handle(char *s) {
   char *arg = strchr(s, ' '); if (arg) { *arg++ = 0; while (*arg == ' ') arg++; }
   if (!strcmp(s, "s")) doMeasure(0);
   else if (!strcmp(s, "q")) doMeasure(1);
+  else if (!strcmp(s, "c")) doMeasure(2);
   else if (!strcmp(s, "t")) doTemp();
   else if (!strcmp(s, "w")) { waterMs = millis(); head(F("WATER")); Serial.println(F("0")); lcdLine(0, "Water t=0 set"); }
   else if (!strcmp(s, "l") && arg) { strncpy(label, arg, 16); label[16] = 0; for (char *p = label; *p; p++) if (*p == ',') *p = '_'; Serial.print(F("# label=")); Serial.println(label); lcdLine(1, label); }
-  else if (!strcmp(s, "ref") && arg && (*arg == 's' || *arg == 'q')) doReference(*arg == 'q');
+  else if (!strcmp(s, "ref") && arg && (*arg == 's' || *arg == 'q' || *arg == 'c')) doReference(*arg == 'c' ? 2 : *arg == 'q');
   else if (!strcmp(s, "sig") && arg) { S.sig = atof(arg); save(); info(); }
   else if (!strcmp(s, "alpha") && arg) { S.alpha = atof(arg); save(); info(); }
   else if (!strcmp(s, "r1") && arg) { S.r1 = atof(arg); save(); info(); }
@@ -427,6 +469,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_BTN, INPUT_PULLUP);
   pinMode(PIN_SQ_DRV, INPUT); pinMode(PIN_SQ_RET, INPUT);
+  digitalWrite(PIN_CU_PWR, LOW); pinMode(PIN_CU_PWR, OUTPUT);   // 74HC14 꺼 둠
   for (uint8_t i = 0; i < N_TAB; i++) {
     float a = 2.0 * PI * i / N_TAB;
     sineTab[i] = (uint8_t)(MID + AMP * sin(a) + 0.5);

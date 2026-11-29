@@ -1,0 +1,304 @@
+<title>2조 구리 대조 실험</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 상단 고정 진행 바 + 좌측 목차(넓은 화면) / 한 줄 본문. 실험실 매뉴얼: 회색 시멘트 톤, 측정 계기 청록 강조 */
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --ink:#1d2326; --muted:#5d686d; --line:#d7dcdb;
+  --accent:#0e6e7a; --accent-weak:#d9eef0; --warn:#a35a00; --warn-weak:#fbecd6; --bad:#b3261e; --ok:#2f7d32;
+  --hl:#fff7e0; --cu:#8a4b14; --cu-weak:#f6e9dc;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191b; --panel:#1c2326; --ink:#e4e9ea; --muted:#9aa6aa; --line:#2f393c;
+  --accent:#4fb8c4; --accent-weak:#16353a; --warn:#f0a94a; --warn-weak:#3a2a12; --bad:#ff8a80; --ok:#81c784; --hl:#2c2a1c; --cu:#e3a56b; --cu-weak:#33261a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191b; --panel:#1c2326; --ink:#e4e9ea; --muted:#9aa6aa; --line:#2f393c;
+  --accent:#4fb8c4; --accent-weak:#16353a; --warn:#f0a94a; --warn-weak:#3a2a12; --bad:#ff8a80; --ok:#81c784; --hl:#2c2a1c; --cu:#e3a56b; --cu-weak:#33261a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1180px;margin:0 auto}
+.brand{font-weight:700;letter-spacing:-.01em}
+.brand small{color:var(--muted);font-weight:400;margin-left:6px}
+.prog{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;font:12px var(--f-mono);color:var(--muted)}
+.bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);align-self:start;font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+nav.toc a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:4px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-weak);color:var(--ink);outline:none}
+main{min-width:0;display:flex;flex-direction:column;gap:28px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 24px;min-width:0}
+h1{font-size:26px;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
+h2 .st{font:600 12px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 6px;letter-spacing:.04em}
+h3{font-size:16px;margin:18px 0 8px}
+h4{font-size:14px;margin:16px 0 6px;color:var(--muted)}
+p{margin:6px 0;max-width:72ch}
+.lede{color:var(--muted);max-width:72ch}
+ul,ol{margin:6px 0;padding-left:22px;max-width:76ch}
+li{margin:3px 0}
+code,.m{font-family:var(--f-mono);font-size:.92em}
+code{background:var(--accent-weak);padding:1px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);background:var(--bg);font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--muted);font-family:var(--f-mono);width:3em}
+tr.hl td{background:var(--hl)}
+.chip{display:inline-block;font:600 11px var(--f-mono);padding:1px 6px;border-radius:10px;margin-left:4px;white-space:nowrap}
+.chip.new{background:var(--accent-weak);color:var(--accent)}
+.chip.warn{background:var(--warn-weak);color:var(--warn)}
+.chip.cu{background:var(--cu-weak);color:var(--cu)}
+tr.cu td{background:var(--cu-weak)}
+.note{border-left:3px solid var(--accent);background:var(--accent-weak);padding:10px 14px;border-radius:0 4px 4px 0;margin:10px 0;max-width:80ch}
+.note.w{border-color:var(--warn);background:var(--warn-weak)}
+.note.b{border-color:var(--bad);background:var(--warn-weak)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px;max-width:none}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:4px}
+.check label:hover{background:var(--bg)}
+.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-x:auto;font:13px/1.5 var(--f-mono);margin:8px 0;position:relative}
+.cmd{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.cmd pre{flex:1;margin:0;min-width:0}
+button{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.fig{border:1px solid var(--line);border-radius:4px;overflow:auto;background:#fff;margin:10px 0}
+.fig img{display:block;width:100%;min-width:900px;max-width:none}
+.small{font-size:13px;color:var(--muted)}
+/* 계산기 */
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.calc input,.calc select{font:15px var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);width:120px}
+.out{font:600 20px var(--f-mono);color:var(--accent)}
+/* 타이머 */
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:16px;margin:10px 0;background:var(--bg)}
+.clock{font:600 44px/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.next{font-size:15px}
+.next b{color:var(--accent)}
+.tl td.now{background:var(--accent-weak);font-weight:500}
+.tl td.done{color:var(--muted)}
+.tl td.m{white-space:nowrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.dia{margin:0;min-width:0}
+.dia svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.dia .paste{fill:var(--accent-weak)}
+.dia .wall,.dia .wallo{fill:none;stroke:var(--muted);stroke-width:3}
+.dia .wall{fill:var(--muted)}
+.dia .bolt{fill:var(--muted)}
+.dia .metal{fill:var(--line);stroke:var(--muted);stroke-width:1}
+.dia .elec{fill:var(--accent);stroke:var(--accent)}
+.dia .clip{fill:none;stroke:var(--warn);stroke-width:3;stroke-linejoin:round}
+.dia .wire{stroke:var(--warn);stroke-width:3}
+.dia .lead{stroke:var(--muted);stroke-width:1}
+.dia .dim{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.dia .lab{fill:var(--ink);font:13px var(--f-body)}
+.dia .lab.sm,.dia .sm text{font-size:11.5px;fill:var(--muted)}
+.dia .em{fill:var(--ink);font-weight:700}
+figcaption{margin-top:6px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{display:none}section{padding:18px 16px}.timer{grid-template-columns:minmax(0,1fr)}.clock{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.dia .cuband{fill:var(--cu)}</style>
+
+<div class="top"><div class="in">
+  <div class="brand">2조 구리 대조 실험<small>비접촉 · 실험 보드 Rev 5.1</small></div>
+  <div class="prog"><span id="progtxt">0 / 0</span><div class="bar"><i id="progbar"></i></div><button id="resetchk" type="button" title="이 기기의 체크 표시를 모두 지움">체크 초기화</button></div>
+</div></div>
+<div class="wrap">
+<nav class="toc" aria-label="목차">
+  <a href="#why">왜 하나</a>
+  <a href="#expect">예상값</a>
+  <a href="#circuit">1. 회로 추가</a>
+  <a href="#sensor">2. 구리테이프 붙이기</a>
+  <a href="#when">3. 언제 재나</a>
+  <a href="#read">4. 해석·발표</a>
+  <a href="#fix">문제 해결</a>
+</nav>
+<main>
+<section id="why">
+  <h1>구리테이프 비접촉 대조 실험</h1>
+  <p class="lede">본 실험에 덧붙이는 실험이야. 같은 보드, 같은 펌웨어, 같은 시료를 써. 본 실험 절차는 <b>W/C 실험 가이드</b>에 있어.</p>
+  <div class="note b"><b>실물로는 아직 아무도 안 해 봤어.</b> 아래 숫자의 (추정)은 시뮬레이션 값이야.</div>
+  <ul>
+    <li>처음 계획은 용기 바깥에 구리테이프를 붙여 <b>벽 너머로</b> 재는 거였어.</li>
+    <li>계산과 시뮬에서는 <b>PET 벽의 정전용량(벽 하나에 약 16 pF)이 신호를 지배해서</b>, 페이스트 전도도(= W/C)가 바뀌어도 신호가 거의 안 변해 (추정).</li>
+    <li>이 실험은 그걸 <b>실물로 확인</b>하는 <b>음성 대조군</b>이야. "비접촉은 안 돼서 접촉식으로 바꿨다"를 데이터로 보여 줘.</li>
+    <li>예상과 다른 결과가 나와도 <b>그대로 기록하고 보고</b>해.</li>
+  </ul>
+</section>
+
+<section id="expect">
+  <h2><span class="st">SIM</span>예상 (추정)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>상황</th><th>예상 주파수</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>빈 용기</td><td class="m">약 126 kHz</td><td></td></tr>
+      <tr><td>채운 용기 (와셔 집게가 E1·E4에 꽂힌 상태)</td><td class="m">약 45 kHz</td><td>채움/빔은 확실히 구별</td></tr>
+      <tr><td>채운 용기 (와셔 집게를 뺀 상태)</td><td class="m">약 67 kHz</td><td>와셔 연결 상태로 기준이 바뀜 → <b>항상 같은 상태로</b></td></tr>
+      <tr class="hl"><td>소금물 2 → 4 → 8 g/L (전도도 약 3.5배)</td><td class="m">변화 0.1% 미만</td><td><b>전도도에 반응 안 함</b></td></tr>
+      <tr><td>집게선 위치가 바뀌어 잡종 용량 +1 pF</td><td class="m">약 −4%</td><td>선 위치가 W/C보다 훨씬 큰 교란</td></tr>
+    </tbody></table></div>
+  <p class="small">실제 숫자는 선 길이·위치에 따라 달라. 중요한 건 비율과 변화 폭이야.</p>
+</section>
+
+<section id="circuit">
+  <h2><span class="st">STEP 1</span>회로 추가 <span class="small">보드 1~9행</span></h2>
+  <p>74HC14 RC 발진기(구성 7과 같은 회로)를 본 보드 왼쪽 빈자리에 더해. 칩 전원은 <b>Arduino D6</b>에서 받아서 <b><code>c</code> 명령으로 잴 때만 켜져</b>. 그래서 사인·사각 측정에 잡음을 주지 않아.</p>
+  <h3>부품</h3>
+  <div class="tw"><table><thead><tr><th>부품</th><th>값</th><th>어디서</th></tr></thead><tbody>
+    <tr><td>74HC14 (DIP-14)</td><td>1</td><td>구매품</td></tr>
+    <tr><td>RF</td><td class="m">1 MΩ</td><td>키트</td></tr>
+    <tr><td>CD2</td><td class="m">0.1 µF</td><td>구매한 <b>MKT 필름 0.1 µF</b> (세라믹 104가 2개 있으면 그걸 써도 됨)</td></tr>
+    <tr><td>구리 집게선</td><td>2</td><td>악어클립 케이블</td></tr>
+  </tbody></table></div>
+  <h3>꽂는 곳</h3>
+  <div class="tw"><table><thead><tr><th>항목</th><th>구멍</th></tr></thead><tbody>
+    <tr><td>74HC14</td><td>1번 핀 = <span class="m">e2</span> … 7번 = <span class="m">e8</span>, 14번 = <span class="m">f2</span> … 8번 = <span class="m">f8</span> (반달 홈이 1행 쪽)</td></tr>
+    <tr><td>RF 1 MΩ</td><td class="m">a2 – a3</td></tr>
+    <tr><td>CD2 0.1 µF</td><td class="m">i2 – B-1</td></tr>
+    <tr><td>점퍼 23~28</td><td class="m">b3→b4, a6→T-4, a8→T-6, h3→B-2, h5→B-4, h7→B-5</td></tr>
+    <tr><td>Arduino D6 (칩 전원)</td><td class="m">j2</td></tr>
+    <tr><td>Arduino D5 (주파수)</td><td class="m">a5</td></tr>
+    <tr class="hl"><td>구리 집게 A</td><td class="m">d2</td></tr>
+    <tr class="hl"><td>구리 집게 B</td><td class="m">d8</td></tr>
+  </tbody></table></div>
+  <p class="small">배선 그림 왼쪽 끝(초록 선). 옆으로 밀어서 보기.</p>
+  <div class="fig"><img src="breadboard-EXP.png" alt="실험 보드 Rev 5.1 배선 그림. 왼쪽 1~9행에 74HC14 구리 RC 회로"></div>
+  <h3>펌웨어와 점검</h3>
+  <ul class="check" data-group="cufw">
+    <li><label><input type="checkbox" id="u-fw-1"><span><b><code>wc_meter.ino</code> 새 버전을 다시 업로드</b> (<code>c</code> 명령 추가). 설정이 초기화되니 <code>alpha</code>·<code>sig</code>를 넣었었다면 다시 입력</span></label></li>
+    <li><label><input type="checkbox" id="u-fw-2"><span>구리 집게를 아무 데도 안 물린 채 <code>c</code> → 경고 없이 수백 kHz 근처가 나오면 발진 정상</span></label></li>
+    <li><label><input type="checkbox" id="u-fw-3"><span>바로 이어서 100 Ω 시험 저항으로 <code>s</code> → 값이 그대로인지 (구리 회로가 본 측정을 방해하지 않는지)</span></label></li>
+  </ul>
+  <p class="small"><code>c</code>: 0.5초씩 3번 세서 중앙값. <code>MEAS</code> 줄의 Z 자리가 <b>주파수 [Hz]</b>이고, LCD에는 kHz로 나와. 구리는 온도 보정을 안 해.</p>
+</section>
+
+<section id="sensor">
+  <h2><span class="st">STEP 2</span>와셔 용기에 구리테이프 붙이기</h2>
+  <div class="grid2">
+  <figure class="dia">
+    <svg viewBox="0 0 300 280" role="img" aria-labelledby="cu-t">
+      <title id="cu-t">위에서 본 용기: 한 쌍의 벽에 와셔 A·B, 나머지 두 벽 바깥에 구리테이프 A·B</title>
+      <rect class="paste" x="60" y="50" width="180" height="180"/>
+      <rect class="wallo" x="60" y="50" width="180" height="180"/>
+      <rect class="elec" x="66" y="122" width="8" height="36"/><rect class="metal" x="48" y="132" width="12" height="16"/>
+      <rect class="elec" x="226" y="122" width="8" height="36"/><rect class="metal" x="240" y="132" width="12" height="16"/>
+      <rect class="cuband" x="125" y="40" width="50" height="7"/>
+      <rect class="cuband" x="125" y="233" width="50" height="7"/>
+      <text class="lab sm" x="30" y="130" text-anchor="middle">와셔 A</text>
+      <text class="lab sm" x="270" y="130" text-anchor="middle">와셔 B</text>
+      <text class="lab em" x="150" y="30" text-anchor="middle">구리 A → d2</text>
+      <text class="lab em" x="150" y="260" text-anchor="middle">구리 B → d8</text>
+      <text class="lab sm" x="150" y="136" text-anchor="middle">페이스트 50 mm</text>
+      <text class="lab sm" x="150" y="152" text-anchor="middle">와셔 → E1·E4 (그대로)</text>
+    </svg>
+    <figcaption class="small">위에서 본 모습. 구리는 와셔가 없는 두 벽 바깥에.</figcaption>
+  </figure>
+  <div>
+  <p><b>따로 용기를 만들지 않아.</b> 같은 시료를 같은 순간에 재야 비교가 공정하고, 한 배합(약 330 ml)으로 용기 두 개를 채울 수도 없어.</p>
+  <ul class="check" data-group="cusen">
+    <li><label><input type="checkbox" id="u-s-1"><span>와셔가 없는 <b>마주 보는 두 벽</b> 바깥면을 알코올로 닦기</span></label></li>
+    <li><label><input type="checkbox" id="u-s-2"><span>구리테이프 <b>20 × 40 mm 두 장</b>, 위쪽에 <b>5 × 10 mm 꼬리</b></span></label></li>
+    <li><label><input type="checkbox" id="u-s-3"><span>각 벽의 <b>폭 중앙, 바닥에서 5~45 mm</b>에 기포 없이 붙이기</span></label></li>
+    <li><label><input type="checkbox" id="u-s-4"><span>꼬리를 바깥으로 접고 구리 위를 <b>투명 테이프로 덮기</b> (꼬리 끝만 노출)</span></label></li>
+    <li><label><input type="checkbox" id="u-s-5"><span><b>A</b>, <b>B</b> 표시 → A는 보드 d2, B는 d8</span></label></li>
+  </ul>
+  <p class="small">와셔 측정에는 영향이 거의 없어. 977 Hz에서 벽 8 pF는 약 20 MΩ이라 페이스트 200 Ω에 비하면 무시할 수준이야 (추정).</p>
+  <div class="note w">페이스트·물이 구리에 묻으면 바로 닦아. 바깥 벽은 항상 마르게.</div>
+  </div></div>
+</section>
+
+<section id="when">
+  <h2><span class="st">STEP 3</span>언제 재나</h2>
+  <h3>A. 기초 확인 <span class="small">한 번, 30분 — 소금물 단계 때 같이</span></h3>
+  <ul class="check" data-group="cua">
+    <li><label><input type="checkbox" id="u-a-1"><span><code>l CU-EMPTY</code> → 빈 용기 <code>c</code> 3번 (사이사이 손 떼기)</span></label></li>
+    <li><label><input type="checkbox" id="u-a-2"><span><code>l CU-WATER</code> → 정제수 50 mm <code>c</code></span></label></li>
+    <li><label><input type="checkbox" id="u-a-3"><span>소금물 <code>SALT-2</code>·<code>4</code>·<code>8</code> 단계에서 <code>s</code> 다음에 <code>c</code> 추가 (와셔 집게는 E1·E4 그대로)</span></label></li>
+    <li><label><input type="checkbox" id="u-a-4"><span><code>l CU-WIRE</code> → 채운 채 <b>구리 집게선만 손으로 5 cm 옮기고</b> <code>c</code> → 원위치 <code>c</code> (선 위치 민감도, 발표 자료로 좋음)</span></label></li>
+  </ul>
+  <h3>B. 본 실험 중 <span class="small">매 회차</span></h3>
+  <p><code>s</code> 다음에 <code>c</code> 하나만 추가해:</p>
+  <pre>t  →  s (와셔 집게 E1·E4)  →  c (와셔 집게 그대로)  →  집게 Q1·Q4로  →  q  →  t</pre>
+  <ul>
+    <li>구리 측정 동안 <b>구리 집게선과 손을 건드리지 마.</b> 사람도 용기에서 같은 거리(약 30 cm)에.</li>
+    <li>구리 집게선은 짧게, 테이프로 책상에 고정해서 매번 같은 모양으로.</li>
+    <li>와셔 집게를 E에 둔 채 재는 이유: 와셔 연결 상태가 바뀌면 기준 주파수가 약 45 ↔ 67 kHz로 바뀌어 (추정). 항상 같아야 배합끼리 비교돼.</li>
+  </ul>
+  <h3>C. 분석</h3>
+  <p><code>python 03_PC/analyze.py</code>를 그대로 돌리면 보고서에 <b>"구리 RC(비접촉)"</b> 절이 자동으로 생겨. 3절 소금물 변화 폭, 4절 W/C 수준별 주파수·σ_배합·d·ANOVA·검출 최소 ΔW/C.</p>
+</section>
+
+<section id="read">
+  <h2><span class="st">STEP 4</span>해석·발표</h2>
+  <ul>
+    <li><b>예상대로라면:</b> "비접촉은 빈 용기와 채운 용기는 구별하지만, 전도도를 3.5배 바꾸거나 W/C를 바꿔도 반응하지 않았다. 벽 정전용량이 신호를 지배하기 때문(경계 주파수 약 160 MHz, 추정). 그래서 접촉식 와셔 전극을 택했다."</li>
+    <li>접촉식(사인·사각)과 <b>같은 시료·같은 순간</b>에 잰 표를 나란히 보여 줘. 소금물에서 접촉식 Z는 약 3.5배 변하는데 구리는 거의 그대로라는 대비가 설득력이 커.</li>
+    <li><b>예상과 달리 구리가 W/C에 반응하면:</b> 그게 집게선·온도·충전 높이 같은 교란 때문인지 먼저 확인해 (CU-WIRE 결과와 비교). 그래도 남으면 그대로 보고하고 원인을 토의해.</li>
+    <li>이건 실패가 아니라 <b>방식 선택의 근거</b>야. 평가 기준의 "기존 기술의 한계와 실제 구현"에 해당해.</li>
+  </ul>
+</section>
+
+<section id="fix">
+  <h2><span class="st">FIX</span>문제 해결</h2>
+  <div class="tw"><table><thead><tr><th>증상</th><th>조치</th></tr></thead><tbody>
+    <tr><td>구리 발진 없음</td><td>74HC14 방향(반달 홈 = 1행 쪽), D6→j2, D5→a5, RF a2–a3</td></tr>
+    <tr><td>채웠는데 빈 용기와 비슷하거나 더 높은 값</td><td>구리 집게 A(d2)가 빠졌거나 꼬리에 제대로 안 물림</td></tr>
+    <tr><td>같은 시료인데 값이 들쭉날쭉</td><td>집게선 고정, 손·몸 거리 일정하게, 측정 중 아무것도 안 만지기</td></tr>
+    <tr><td>사인·사각 값이 이상해짐</td><td><code>c</code> 직후에도 정상이어야 해. 이상하면 펌웨어를 다시 업로드</td></tr>
+    <tr><td>LCD 판정 OK/ABN</td><td>구리는 참고용. <code>ref c</code>로 기준을 저장해야 표시돼</td></tr>
+  </tbody></table></div>
+  <h3>검증 기록 (실물 시험 전)</h3>
+  <div class="tw"><table><thead><tr><th>대상</th><th>결과</th></tr></thead><tbody>
+    <tr><td>배선 (union-find, 일부러 틀린 배선 시험)</td><td>끊김·합선 0, 오류 6종 모두 잡음</td></tr>
+    <tr><td>예상값 (ngspice, 74HC14 모델 추정)</td><td>위 예상 표</td></tr>
+    <tr><td>실제 바이너리 (simavr)</td><td>D5 66.67 kHz 입력 → 66,666.9 Hz, 125 kHz → 125,000.0 Hz. 발진 없으면 경고. <code>c</code> 뒤 사인 측정 정상</td></tr>
+    <tr><td>기록·분석 (가상 실험)</td><td>구리 절 자동 생성, 소금물 변화 폭·ANOVA 정상</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  // 체크리스트: 이 기기에만 저장
+  var KEY='cu-guide-checks-v1', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+  var boxes=[].slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  function prog(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('progtxt').textContent=n+' / '+boxes.length;
+    document.getElementById('progbar').style.width=(boxes.length?100*n/boxes.length:0)+'%';
+  }
+  boxes.forEach(function(b){ b.checked=!!st[b.id]; b.addEventListener('change',function(){ st[b.id]=b.checked; save(); prog(); }); });
+  document.getElementById('resetchk').addEventListener('click',function(){ st={}; save(); boxes.forEach(function(b){b.checked=false}); prog(); });
+  prog();
+
+  // 복사 버튼
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.parentNode.querySelector('pre'), txt=pre.textContent;
+      function sel(){ var r=document.createRange(); r.selectNodeContents(pre); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='선택됨'; }
+      try{ navigator.clipboard.writeText(txt).then(function(){ btn.textContent='복사됨'; setTimeout(function(){btn.textContent='복사'},1500); },sel); }catch(e){ sel(); }
+    });
+  });
+
+  // 배합 계산기
+  var cem=document.getElementById('cem'), wc=document.getElementById('wc'); if(cem){
+  function calc(){ var c=parseFloat(cem.value)||0, r=parseFloat(wc.value)||0, w=c*r;
+    document.getElementById('wout').textContent=Math.round(w)+' g';
+    document.getElementById('vout').textContent=Math.round(c/3.15+w)+' ml'; }
+  cem.addEventListener('input',calc); wc.addEventListener('change',calc); calc(); }
+
+})();
+</script>

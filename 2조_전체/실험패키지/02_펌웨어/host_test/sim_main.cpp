@@ -6,6 +6,7 @@
 #include <deque>
 #include <iostream>
 uint8_t TCCR2A,TCCR2B,OCR2B=108,TIMSK2,PORTB,DDRB,TCNT2,TIFR2;
+uint8_t TCCR1A,TCCR1B,TIMSK1; W1C TIFR1; uint16_t TCNT1; bool d6=false; double cuF=66500, cuAcc=0;
 SerialMock Serial; WireMock Wire; EEPROMMock EEPROM;
 void setup(); void loop();
 // ---------- 모델 파라미터 ----------
@@ -41,6 +42,7 @@ void step(double dt){
 }
 void advance(double us){
   while(us>0){ double d=std::min(us,(TIMSK2||(DDRB&3))?2.0:200.0); step(d); T_us+=d; us-=d;
+    if(d6 && (TCCR1B&7)==7 && cuF>0){ cuAcc+=cuF*d*1e-6; while(cuAcc>=1){ cuAcc-=1; if(++TCNT1==0){ if(TIMSK1&1) TIMER1_OVF_vect(); else TIFR1|=1; } } }
     while(T_us>=nextTick){ nextTick+=16; if(TIMSK2&_BV(TOIE2)) TIMER2_OVF_vect(); } }
 }
 static void updTCNT(){ TCNT2=(uint8_t)(fmod(T_us,16.0)/16.0*256); }
@@ -56,7 +58,7 @@ int analogRead(uint8_t ch){
   advance(100); return k;
 }
 void pinMode(uint8_t p,uint8_t m){ if(p==9){ if(m==OUTPUT)DDRB|=2; else DDRB&=~2;} if(p==8){ if(m==OUTPUT)DDRB|=1; else DDRB&=~1;} }
-void digitalWrite(uint8_t p,uint8_t v){ if(p==9){ if(v)PORTB|=2; else PORTB&=~2;} if(p==8){ if(v)PORTB|=1; else PORTB&=~1;} }
+void digitalWrite(uint8_t p,uint8_t v){ if(p==6) d6=v; if(p==9){ if(v)PORTB|=2; else PORTB&=~2;} if(p==8){ if(v)PORTB|=1; else PORTB&=~1;} }
 int digitalRead(uint8_t p){ if(p==7) return (btnUntil>=0 && millis()<(unsigned long)btnUntil)?LOW:HIGH; return HIGH; }
 char *dtostrf(double v, signed char w, unsigned char prec, char *s){ sprintf(s,"%*.*f",w,prec,v); return s; }
 // ---------- Serial ----------
@@ -99,7 +101,7 @@ int main(){
     std::string A=a,B=b;
     if(A=="set"){ char k[16]; double v=0; char s[16]={0}; sscanf(b,"%15s %15s",k,s); v=atof(s); std::string K=k;
       if(K=="R")R20=v; else if(K=="T")Tpaste=v; else if(K=="alphaT")alphaT=v; else if(K=="noise")noiseLSB=v; else if(K=="hum")hum=v;
-      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="r1")R1t=v;
+      else if(K=="ds")dsPresent=v!=0; else if(K=="rq")RQt=v; else if(K=="cuf")cuF=v; else if(K=="r1")R1t=v;
       else if(K=="clip"){ std::string S=s; clip= S=="sine"?1: S=="sq"?2:0; } }
     else if(A=="cmd"){ for(char c: B) inq.push_back(c); inq.push_back('\n'); pump(); }
     else if(A=="press"){ int ms=atoi(b); btnUntil=millis()+ms; while(millis()<(unsigned long)btnUntil){ loop(); advance(1000);} for(int k=0;k<3;k++){loop();advance(1000);} }

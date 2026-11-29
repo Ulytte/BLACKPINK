@@ -7,6 +7,21 @@
 <tr><td class="n">6</td><td class="m">f12</td><td>B − 입력 (7번과 연결)</td></tr>
 <tr><td class="n">7</td><td class="m">f11</td><td>B 출력 = 가상 접지</td></tr>
 <tr><td class="n">8</td><td class="m">f10</td><td>5 V</td></tr>
+</tbody></table></div><h4>①-2 칩 74HC14 (구리 대조군, 반달 홈이 1행 쪽) <span class="chip cu">Rev 5.1</span></h4><div class="tw"><table><thead><tr><th>핀</th><th>구멍</th><th>역할</th></tr></thead><tbody>
+<tr class="cu"><td class="n">1</td><td class="m">e2</td><td>입력 ← 구리 A + RF</td></tr>
+<tr class="cu"><td class="n">2</td><td class="m">e3</td><td>출력 → RF, 3번</td></tr>
+<tr class="cu"><td class="n">3</td><td class="m">e4</td><td>입력 ← 2번</td></tr>
+<tr class="cu"><td class="n">4</td><td class="m">e5</td><td>출력 → Arduino D5</td></tr>
+<tr class="cu"><td class="n">5</td><td class="m">e6</td><td>입력 → GND</td></tr>
+<tr class="cu"><td class="n">6</td><td class="m">e7</td><td>(비움)</td></tr>
+<tr class="cu"><td class="n">7</td><td class="m">e8</td><td>GND</td></tr>
+<tr class="cu"><td class="n">8</td><td class="m">f8</td><td>(비움)</td></tr>
+<tr class="cu"><td class="n">9</td><td class="m">f7</td><td>입력 → GND</td></tr>
+<tr class="cu"><td class="n">10</td><td class="m">f6</td><td>(비움)</td></tr>
+<tr class="cu"><td class="n">11</td><td class="m">f5</td><td>입력 → GND</td></tr>
+<tr class="cu"><td class="n">12</td><td class="m">f4</td><td>(비움)</td></tr>
+<tr class="cu"><td class="n">13</td><td class="m">f3</td><td>입력 → GND</td></tr>
+<tr class="cu"><td class="n">14</td><td class="m">f2</td><td>전원 ← Arduino D6 (c 명령 때만 켜짐)</td></tr>
 </tbody></table></div><h4>② 저항·커패시터·버튼</h4><div class="tw"><table><thead><tr><th>부품</th><th>값</th><th>다리 1</th><th>다리 2</th><th></th></tr></thead><tbody>
 <tr><td class="m">RT</td><td>4.7 kΩ</td><td class="m">T+20</td><td class="m">a26</td><td></td></tr>
 <tr><td class="m">RA</td><td>10 kΩ</td><td class="m">b17</td><td class="m">b15</td><td></td></tr>
@@ -27,6 +42,8 @@
 <tr class=hl><td class="m">RPB2</td><td>1 kΩ</td><td class="m">i11</td><td class="m">B-7</td><td> <span class="chip new">Rev 5</span></td></tr>
 <tr class=hl><td class="m">RQ</td><td>330 Ω 1%</td><td class="m">g30</td><td class="m">g34</td><td> <span class="chip new">Rev 5</span></td></tr>
 <tr class="hl"><td class="m">SW</td><td>택트 스위치</td><td class="m">e20·e22</td><td class="m">f20·f22</td><td>가운데 홈에 걸침 <span class="chip new">Rev 5</span></td></tr>
+<tr class=cu><td class="m">RF</td><td>1 MΩ</td><td class="m">a2</td><td class="m">a3</td><td> <span class="chip cu">Rev 5.1 구리</span></td></tr>
+<tr class=cu><td class="m">CD2</td><td>0.1 µF (104)</td><td class="m">i2</td><td class="m">B-1</td><td> <span class="chip cu">Rev 5.1 구리</span></td></tr>
 </tbody></table></div><h4>③ 보드 위 점퍼 (그림의 원 안 번호)</h4><div class="tw"><table><thead><tr><th>번호</th><th>넷</th><th>시작</th><th>끝</th></tr></thead><tbody>
 <tr><td class="n">1</td><td>5V</td><td class="m">T+25</td><td class="m">T+26</td></tr>
 <tr><td class="n">2</td><td>GND</td><td class="m">T-25</td><td class="m">T-26</td></tr>
@@ -50,6 +67,12 @@
 <tr><td class="n">20</td><td>VG</td><td class="m">h11</td><td class="m">i56</td></tr>
 <tr><td class="n">21</td><td>VREF</td><td class="m">d40</td><td class="m">i13</td></tr>
 <tr class=hl><td class="n">22</td><td>GND <span class="chip new">Rev 5</span></td><td class="m">a22</td><td class="m">T-17</td></tr>
+<tr class=cu><td class="n">23</td><td>CUOUT <span class="chip cu">Rev 5.1 구리</span></td><td class="m">b3</td><td class="m">b4</td></tr>
+<tr class=cu><td class="n">24</td><td>GND <span class="chip cu">Rev 5.1 구리</span></td><td class="m">a6</td><td class="m">T-4</td></tr>
+<tr class=cu><td class="n">25</td><td>GND <span class="chip cu">Rev 5.1 구리</span></td><td class="m">a8</td><td class="m">T-6</td></tr>
+<tr class=cu><td class="n">26</td><td>GND <span class="chip cu">Rev 5.1 구리</span></td><td class="m">h3</td><td class="m">B-2</td></tr>
+<tr class=cu><td class="n">27</td><td>GND <span class="chip cu">Rev 5.1 구리</span></td><td class="m">h5</td><td class="m">B-4</td></tr>
+<tr class=cu><td class="n">28</td><td>GND <span class="chip cu">Rev 5.1 구리</span></td><td class="m">h7</td><td class="m">B-5</td></tr>
 </tbody></table></div><h4>④ 바깥 장치로 가는 선</h4><div class="tw"><table><thead><tr><th>장치 쪽</th><th>구멍</th></tr></thead><tbody>
 <tr><td>Arduino 5V</td><td class="m">T+1</td></tr>
 <tr><td>Arduino GND</td><td class="m">T-1</td></tr>
@@ -72,4 +95,8 @@
 <tr><td>Arduino D8</td><td class="m">j38</td></tr>
 <tr><td>사각 집게 Q4 (와셔 B)</td><td class="m">i38</td></tr>
 <tr><td>Arduino D7</td><td class="m">a20</td></tr>
+<tr><td>Arduino D5</td><td class="m">a5</td></tr>
+<tr><td>Arduino D6</td><td class="m">j2</td></tr>
+<tr><td>구리 집게 A (구리테이프 A)</td><td class="m">d2</td></tr>
+<tr><td>구리 집게 B (구리테이프 B)</td><td class="m">d8</td></tr>
 </tbody></table></div>

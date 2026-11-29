@@ -10,6 +10,7 @@
   W050-B1-M1  : W/C 0.50, 배합 1번, 측정 회차 1 (재혼합 후 2회차는 M2)
   CAL-100     : 보정 저항 (저항 표시값을 이름에)
   SALT-4      : 소금물 4 g/L
+  CU-EMPTY    : 구리 RC 빈 용기 (c 명령)
   ALPHA-12    : 온도계수 측정. 온도 단계마다 이름을 바꿈 (ALPHA-12, ALPHA-15 …). 같은 시료로 측정
   그 밖의 이름은 표에만 나열
 
@@ -23,8 +24,9 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 JUDGE_DWC = 0.016   # 판정선: 단위수량 +20 kg/m³ ≈ W/C 0.50 → 0.516 (페이스트 기준, 추정)
-MODES = ("SINE", "SQ")
-MODE_KO = {"SINE": "사인파", "SQ": "사각파"}
+MODES = ("SINE", "SQ", "CU")
+MODE_KO = {"SINE": "사인파", "SQ": "사각파", "CU": "구리 RC(비접촉)"}
+UNIT = {"SINE": "Ω", "SQ": "Ω", "CU": "Hz"}
 
 
 # ---------------- 통계 도우미 ----------------
@@ -114,7 +116,7 @@ def main():
 
     # ---- α 추정 (ALPHA-*) ----
     alpha_rows = []
-    for mode in MODES:
+    for mode in ("SINE", "SQ"):
         pts = [(m["T"], m["Zr"]) for m in meas if m["label"].upper().startswith("ALPHA") and m["mode"] == mode
                and not math.isnan(m["T"]) and m["Zr"] > 0]
         if len(pts) >= 3 and np.ptp([p[0] for p in pts]) >= 2:
@@ -128,9 +130,12 @@ def main():
         alpha = {m: next((r[1] for r in alpha_rows if r[0] == m), alpha_rows[0][1]) for m in MODES}; asrc = "ALPHA 측정에서 추정"
     else:
         alpha = {m: 0.02 for m in MODES}; asrc = "기본값 0.02 (**측정 안 함 — 결과 해석에 주의**)"
-    for m in meas: m["Z20"] = m["Zr"] * (1 + alpha[m["mode"]] * (m["T"] - 20)) if not math.isnan(m["T"]) else float("nan")
+    alpha["CU"] = 0.0   # 구리(주파수)는 온도 보정 안 함
+    for m in meas:
+        if m["mode"] == "CU": m["Z20"] = m["Zr"]
+        else: m["Z20"] = m["Zr"] * (1 + alpha.get(m["mode"], 0.02) * (m["T"] - 20)) if not math.isnan(m["T"]) else float("nan")
 
-    rpt += ["## 1. 온도계수 α", "", f"- 사용한 α: " + ", ".join(f"{MODE_KO[k]} {alpha[k]:.4f}/°C" for k in MODES) + f" ({asrc})",
+    rpt += ["## 1. 온도계수 α", "", f"- 사용한 α: " + ", ".join(f"{MODE_KO[k]} {alpha[k]:.4f}/°C" for k in ("SINE", "SQ")) + f" ({asrc})",
             "- 보정식: Z20 = Z × [1 + α(T − 20)]  (전도도 기준 S20 = S ÷ [1 + α(T − 20)] 와 같은 뜻)", ""]
     if alpha_rows:
         rpt += ["| 방식 | α 추정 [1/°C] | 점 수 | 온도 범위 [°C] | 맞춤 잔차 sd (비율) |", "|---|---|---|---|---|"]
@@ -153,11 +158,15 @@ def main():
         mm = re.match(r"SALT-([\d.]+)", m["label"].upper())
         if mm and not math.isnan(m["Z20"]): salt[m["mode"]][float(mm.group(1))].append(m["Z20"])
     if salt:
-        rpt += ["## 3. 소금물 단조성 (농도↑ → Z↓ 이어야 정상)", "", "| 방식 | 농도 [g/L] → Z20 [Ω] | 단조 감소 |", "|---|---|---|"]
+        rpt += ["## 3. 소금물 (접촉식: 농도↑ → Z↓ 이어야 정상 / 구리: 농도와 상관없이 거의 같아야 예상과 일치)", "", "| 방식 | 농도 [g/L] → 값 | 판정 |", "|---|---|---|"]
         for mode, dd in salt.items():
             ks = sorted(dd); zs = [float(np.median(dd[k])) for k in ks]
             mono = all(zs[i] > zs[i + 1] for i in range(len(zs) - 1))
-            rpt.append(f"| {MODE_KO[mode]} | " + ", ".join(f"{k:g}→{z:.1f}" for k, z in zip(ks, zs)) + f" | {'예' if mono else '**아니오 — 회로·집게 점검**'} |")
+            if mode == "CU":
+                span = 100 * (max(zs) - min(zs)) / float(np.mean(zs)) if zs else float("nan")
+                rpt.append(f"| {MODE_KO[mode]} | " + ", ".join(f"{k:g}→{z:.0f} Hz" for k, z in zip(ks, zs)) + f" | 농도 바꿀 때 변화 폭 {span:.2f}% |")
+            else:
+                rpt.append(f"| {MODE_KO[mode]} | " + ", ".join(f"{k:g}→{z:.1f}" for k, z in zip(ks, zs)) + f" | 단조 감소: {'예' if mono else '**아니오 — 회로·집게 점검**'} |")
         rpt.append("")
 
     # ---- 본 실험: W/C ----
@@ -196,17 +205,17 @@ def main():
         mean_lv = {L: float(np.mean(bm[L])) for L in levels}
         rpt += [f"### 4-{MODES.index(mode)+1}. {MODE_KO[mode]}", "",
                 f"- 기기 반복성 (같은 측정 안 3회, CV 중앙값): **{fnum(float(np.median(cvs[mode])) if cvs[mode] else float('nan'),3)}%**",
-                f"- 시료 반복성 (같은 배합, 재혼합 회차 간 sd): **{fnum(s_round)} Ω**",
-                f"- 배합 재현성 σ_배합 (독립 배합 간 sd, 수준 합동): **{fnum(s_batch)} Ω**",
+                f"- 시료 반복성 (같은 배합, 재혼합 회차 간 sd): **{fnum(s_round)} {UNIT[mode]}**",
+                f"- 배합 재현성 σ_배합 (독립 배합 간 sd, 수준 합동): **{fnum(s_batch)} {UNIT[mode]}**",
                 (f"- 수화 경과에 따른 변화: 평균 {fnum(float(np.mean(drift)),3)} %/분 (측정 창 안에서 이 값 × 경과분만큼 흔들림)" if drift else "- 경과 시간 기록 없음 (`w` 명령을 물 넣을 때 쳐야 함)"), "",
-                "| W/C | 배합 수 | 배합 평균들 [Ω] | 평균 | sd |", "|---|---|---|---|---|"]
+                f"| W/C | 배합 수 | 배합 평균들 [{UNIT[mode]}] | 평균 | sd |", "|---|---|---|---|---|"]
         for L in levels:
             rpt.append(f"| {L:.2f} | {len(bm[L])} | " + ", ".join(f"{v:.1f}" for v in bm[L]) + f" | {mean_lv[L]:.2f} | {fnum(sd_lv[L])} |")
         rpt.append("")
         # 기준 대비
         ref = a.ref if a.ref in mean_lv else levels[0]
         rpt += [f"기준 W/C {ref:.2f} 대비 (판정 규칙: |Δ| ≥ 3σ_배합이면 '구별됨')", "",
-                "| W/C | Δ [Ω] | Δ [%] | d = Δ/σ_배합 | 3σ 판정 |", "|---|---|---|---|---|"]
+                f"| W/C | Δ [{UNIT[mode]}] | Δ [%] | d = Δ/σ_배합 | 3σ 판정 |", "|---|---|---|---|---|"]
         for L in levels:
             if L == ref: continue
             dlt = mean_lv[L] - mean_lv[ref]; dd = dlt / s_batch if s_batch > 0 else float("nan")
@@ -228,16 +237,16 @@ def main():
         xs = [L for L in levels for _ in bm[L]]; ys = [v for L in levels for v in bm[L]]
         slope = float(np.polyfit(xs, ys, 1)[0]) if len(set(xs)) >= 2 else float("nan")
         mdc = 3 * s_batch / abs(slope) if slope and not math.isnan(slope) and s_batch > 0 else float("nan")
-        rpt += [f"- 감도 (배합 평균의 직선 기울기): {fnum(slope)} Ω per W/C 1.0 → W/C 0.01당 {fnum(slope/100)} Ω",
+        rpt += [f"- 감도 (배합 평균의 직선 기울기): {fnum(slope)} {UNIT[mode]} per W/C 1.0 → W/C 0.01당 {fnum(slope/100)} {UNIT[mode]}",
                 f"- **검출 가능한 최소 W/C 변화 (3σ_배합 / 감도): {fnum(mdc,3)}** — 판정선(+20 kg/m³ ≈ W/C +{JUDGE_DWC}) "
                 + ("**이하 → 판정선 수준을 구별 가능**" if mdc <= JUDGE_DWC else "**보다 큼 → 판정선 수준은 구별 못 함**" if not math.isnan(mdc) else "(계산 불가)"), ""]
         summary[mode] = dict(slope=slope, s_batch=s_batch, ratio=abs(slope) / s_batch if s_batch > 0 else float("nan"), mdc=mdc, levels=levels, bm=bm, mean=mean_lv)
 
     # ---- 방식 비교 ----
-    if len(summary) == 2:
+    if "SINE" in summary and "SQ" in summary:
         rs, rq = summary["SINE"]["ratio"], summary["SQ"]["ratio"]
         rpt += ["## 5. 사인파 대 사각파 (같은 시료)", "", "| 방식 | 감도 |기울기| / σ_배합 | 검출 최소 ΔW/C |", "|---|---|---|"]
-        rpt += [f"| {MODE_KO[m]} | {fnum(summary[m]['ratio'],1)} | {fnum(summary[m]['mdc'],3)} |" for m in MODES]
+        rpt += [f"| {MODE_KO[m]} | {fnum(summary[m]['ratio'],1)} | {fnum(summary[m]['mdc'],3)} |" for m in ("SINE", "SQ")]
         if not (math.isnan(rs) or math.isnan(rq)):
             hi, lo = max(rs, rq), min(rs, rq)
             if hi / lo < 1.2: pick = "사각파 (두 방식 차이가 20% 안 → 규칙대로 더 간단한 쪽)"
@@ -254,7 +263,7 @@ def main():
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         if summary:
             fig, ax = plt.subplots(figsize=(6.4, 4.2))
-            for mode, mk in zip(MODES, ("o", "s")):
+            for mode, mk in zip(("SINE", "SQ"), ("o", "s")):
                 if mode not in summary: continue
                 S = summary[mode]
                 for L in S["levels"]: ax.plot([L] * len(S["bm"][L]), S["bm"][L], mk, alpha=.35, color="C0" if mode == "SINE" else "C1")

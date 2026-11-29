@@ -53,3 +53,12 @@ extern EEPROMMock EEPROM;
 #define pgm_read_byte(p) (*(const uint8_t*)(p))
 #define TOV2 0
 extern uint8_t TCNT2, TIFR2;
+// Timer1 (구리 RC 주파수 카운터)
+#define TOIE1 0
+#define TOV1 0
+#define CS10 0
+#define CS11 1
+#define CS12 2
+struct W1C { uint8_t v=0; W1C& operator=(uint8_t x){ v&=~x; return *this; } W1C& operator|=(uint8_t x){ v|=x; return *this; } operator uint8_t() const { return v; } };
+extern uint8_t TCCR1A, TCCR1B, TIMSK1; extern W1C TIFR1; extern uint16_t TCNT1;
+void TIMER1_OVF_vect();

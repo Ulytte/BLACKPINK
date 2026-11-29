@@ -43,7 +43,7 @@ def netlist(scenario,R):
         L.append(f'V9 d9i 0 PULSE(5 0 0 50n 50n 0.5m 1m)'); L.append(f'R9 d9i {N("UNO.D9")} 26')
         L.append(f'V8 d8i 0 PULSE(0 5 0 50n 50n 0.5m 1m)'); L.append(f'R8 d8i {N("UNO.D8")} 26')
         a,b=N('Q1'),N('Q4')
-    for k in ('UNO.A0','UNO.A1','UNO.A2','UNO.A3','UNO.D9','UNO.D8','Q4','E1'):   # 입력 핀 누설(약 100 MΩ) → 떠 있는 넷 방지
+    for k in ('UNO.A0','UNO.A1','UNO.A2','UNO.A3','UNO.D9','UNO.D8','Q4','E1','UNO.D6','RF.1','RF.2'):   # 입력 핀 누설(약 100 MΩ) → 떠 있는 넷 방지
         L.append(f'RLK_{k.replace(".","_")} {N(k)} 0 100meg')
     if R: L+= [f'RBULK {a} pm {R}', f'CDL pm {b} 40u', f'RLK pm {b} 100k']
     return '\n'.join(L)

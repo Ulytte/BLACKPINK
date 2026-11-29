@@ -25,8 +25,9 @@ def extname(k):
     if k.startswith('Electrode'): return '전극 '+k.split()[-1]+' 집게'
     if re.fullmatch(r'E\d',k): return '사인 집게 '+k
     if re.fullmatch(r'Q\d',k): return '사각 집게 '+k
+    if k in ('CuA','CuB'): return '구리 집게 '+k[2]
     return k
-def is_ext(k): return k.startswith(('UNO.','LCD.','DS.','Electrode')) or re.fullmatch(r'[EQ]\d',k)
+def is_ext(k): return k.startswith(('UNO.','LCD.','DS.','Electrode')) or re.fullmatch(r'[EQ]\d',k) or k in ('CuA','CuB')
 
 def board(cfg):
     d=cfg; H=d['holes']
@@ -52,18 +53,20 @@ def board(cfg):
     for r in (1,5,10,15,20,25,30,35,40,45,50,55,60,63):
         x=X0+(r-1)*P; s.append(t(x,256,str(r),11,'#777')); s.append(t(x,548,str(r),11,'#777'))
     # IC
-    u=sorted([(int(k.split('.')[1]),v) for k,v in H.items() if k.startswith('U1.')])
-    if u:
-        n=len(u); rows=[int(v[1:]) for _,v in u]; r0,r1=min(rows),max(rows)
-        x0=X0+(r0-1)*P-12; x1=X0+(r1-1)*P+12
-        s.append(f'<rect x="{x0}" y="{YROW["e"]-10}" width="{x1-x0}" height="{YROW["f"]-YROW["e"]+20}" rx="4" fill="#1c1c1c"/>')
-        s.append(f'<path d="M{x0} {(YROW["e"]+YROW["f"])/2-9} A9 9 0 0 1 {x0} {(YROW["e"]+YROW["f"])/2+9}" fill="#f4f1e8"/>')
-        nm='LM358' if n==8 else '74HC14'
-        s.append(t(x0-22,(YROW['e']+YROW['f'])/2+22,nm,15,'#111','end',True))
-        for p,v in u:
-            x,y=pos(v); yy=y+18 if v[0]=='e' else y-10
-            s.append(t(x,yy,str(p),12,'#ffd54f','middle',True))
-        s.append(t(x0-14,(YROW['e']+YROW['f'])/2+2,'칩 홈 ◀',12,'#c0392b','end',True))
+    for UP in ('U1.','U2.'):
+      u=sorted([(int(k.split('.')[1]),v) for k,v in H.items() if k.startswith(UP)])
+      if u:
+          n=len(u); rows=[int(v[1:]) for _,v in u]; r0,r1=min(rows),max(rows)
+          x0=X0+(r0-1)*P-12; x1=X0+(r1-1)*P+12
+          s.append(f'<rect x="{x0}" y="{YROW["e"]-10}" width="{x1-x0}" height="{YROW["f"]-YROW["e"]+20}" rx="4" fill="#1c1c1c"/>')
+          s.append(f'<path d="M{x0} {(YROW["e"]+YROW["f"])/2-9} A9 9 0 0 1 {x0} {(YROW["e"]+YROW["f"])/2+9}" fill="#f4f1e8"/>')
+          nm='LM358' if n==8 else '74HC14'
+          if UP=='U1.': s.append(t(x1+10,(YROW['e']+YROW['f'])/2+6,nm,15,'#111','start',True))
+          else: s.append(t(x0-22,(YROW['e']+YROW['f'])/2+22,nm,15,'#111','end',True))
+          for p,v in u:
+              x,y=pos(v); yy=y+18 if v[0]=='e' else y-10
+              s.append(t(x,yy,str(p),12,'#ffd54f','middle',True))
+          if UP=='U2.': s.append(t(x0-14,(YROW['e']+YROW['f'])/2+2,'칩 홈 ◀',12,'#c0392b','end',True))
     # parts
     for p,val,kind in d['parts']:
         if kind=='button':

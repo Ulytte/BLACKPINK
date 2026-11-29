@@ -1,9 +1,16 @@
 {
- "configuration": "EXP-Rev5",
- "nets": 18,
- "parts": 19,
- "board_jumpers": 22,
- "external_leads": 21,
- "errors": [],
+ "configuration": "EXP-Rev5.1",
+ "nets": 22,
+ "parts": 21,
+ "board_jumpers": 28,
+ "external_leads": 25,
+ "errors": [
+  "끊김: GND → ['B-b', 'R22']",
+  "합선: GND ↔ 5V",
+  "점퍼 넷 이름 불일치: 5V T+25-T+26 (실제 GND)",
+  "점퍼 넷 이름 불일치: 5V B+25-B+26 (실제 GND)",
+  "점퍼 넷 이름 불일치: 5V T+50-B+50 (실제 GND)",
+  "점퍼 넷 이름 불일치: 5V i10-B+8 (실제 GND)"
+ ],
  "scope": "연결(토폴로지)만 검사. 전기적 동작은 spice_from_wiring.py로 확인."
 }

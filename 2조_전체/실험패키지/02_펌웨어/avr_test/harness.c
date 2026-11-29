@@ -13,7 +13,7 @@
 #include <simavr/sim_cycle_timers.h>
 static avr_t *avr; static double R20=200,Tp=20; static int clip=1;
 static double f1=2.11,f2=2.11,vcs=2.11-1.813,vdl=0,vdlq=0; const double VG=1.813;
-static avr_irq_t *pinD2;
+static avr_irq_t *pinD2, *pinD5; static double cuF=0; static int d5=0; static unsigned long cuEdges=0;
 #define T_US ((double)avr->cycle/16.0)
 static double Rnow(void){return R20/(1+0.02*(Tp-20));}
 static void model(double *vd,double *vn,double *v9,double *v1){
@@ -68,6 +68,13 @@ static avr_cycle_count_t timer_cb(avr_t *a,avr_cycle_count_t when,void *p){
   if(++tick==4){ tick=0; step(2.0); }
   return when+8;
 }
+// ---- 구리 RC 발진기 흉내: D6(PD6)이 출력 HIGH일 때만 cuF Hz로 D5(PD5)를 토글 ----
+static avr_cycle_count_t cu_cb(avr_t *a,avr_cycle_count_t when,void *p){
+  int pwr=(avr->data[0x2A]&0x40)&&(avr->data[0x2B]&0x40);
+  if(pwr&&cuF>0){ d5=!d5; if(d5) cuEdges++; avr_raise_irq(pinD5,d5); return when+(avr_cycle_count_t)(8e6/cuF+0.5); }
+  if(d5){ d5=0; avr_raise_irq(pinD5,0); }
+  return when+800;
+}
 // ---- UART ----
 static char out[1<<20]; static int outn=0;
 static void uart_out(avr_irq_t *irq,uint32_t v,void *p){ if(outn<(int)sizeof(out)-1) out[outn++]=(char)v; putchar((char)v); }
@@ -80,6 +87,9 @@ int main(int argc,char**argv){
   avr_irq_register_notify(avr_io_getirq(avr,AVR_IOCTL_UART_GETIRQ('0'),UART_IRQ_OUTPUT),uart_out,NULL);
   avr_irq_register_notify(avr_io_getirq(avr,AVR_IOCTL_ADC_GETIRQ,ADC_IRQ_OUT_TRIGGER),adc_trig,NULL);
   pinD2=avr_io_getirq(avr,AVR_IOCTL_IOPORT_GETIRQ('D'),2); avr_raise_irq(pinD2,1);
+  pinD5=avr_io_getirq(avr,AVR_IOCTL_IOPORT_GETIRQ('D'),5); avr_raise_irq(pinD5,0);
+  if(getenv("CU_F")) cuF=atof(getenv("CU_F"));
+  avr_cycle_timer_register(avr,800,cu_cb,NULL);
   avr_raise_irq(avr_io_getirq(avr,AVR_IOCTL_IOPORT_GETIRQ('D'),7),1);    // 버튼 안 눌림
   avr_cycle_timer_register(avr,8,timer_cb,NULL);
   avr_irq_t *uin=avr_io_getirq(avr,AVR_IOCTL_UART_GETIRQ('0'),UART_IRQ_INPUT);
@@ -98,7 +108,7 @@ int main(int argc,char**argv){
     if(endT>0 && T_US>endT) break;
     if(T_US>60e6){ printf("\n[TIMEOUT]\n"); break; }
   }
-  fprintf(stderr,"\n[harness] sim_time=%.3f s  adcReads A0..A3=%u %u %u %u  sqEdges=%.0f  max(A3 read - edge)=%.1f us  ds_presence=%d ds_bytes=%d\n",
-    T_US/1e6,adcCount[0],adcCount[1],adcCount[2],adcCount[3],sqEdges,sqMaxRead,dsPresentCnt,dsBytes);
+  fprintf(stderr,"\n[harness] sim_time=%.3f s  adcReads A0..A3=%u %u %u %u  sqEdges=%.0f  max(A3 read - edge)=%.1f us  ds_presence=%d ds_bytes=%d cuEdges=%lu\n",
+    T_US/1e6,adcCount[0],adcCount[1],adcCount[2],adcCount[3],sqEdges,sqMaxRead,dsPresentCnt,dsBytes,cuEdges);
   return 0;
 }
