@@ -45,6 +45,10 @@ net('SINE','I','U1.1','U1.2','C1.2','CS1.1','CS2.1','CS3.1','RPA1.1','RPA2.1','R
 net('VD','V','CS1.2','CS2.2','CS3.2','R1.1','UNO.A1'); net('NODE','V','R1.2','E1','UNO.A0')
 net('VG','V','U1.7','U1.6','RPB1.1','RPB2.1','E4')
 net('VREF','V','RV1.2','RV2a.1','CV.1','U1.5'); net('VR2','V','RV2a.2','RV2b.1')
-d={'configuration':'EXP-Rev6','nets':N,'parts':P,'holes':H,'board_jumpers':J,'external_leads':X,
+# --- Rev 6.1: 사각파 회로 (칩·레일 필요 없음). 30·34·38행 a~e
+part('RQ','330 Ω','resistor','c30','c34')
+ext('UNO.D9','a30'); ext('UNO.A2','b30'); ext('Q1','a34'); ext('UNO.A3','b34'); ext('UNO.D8','a38'); ext('Q4','b38')
+net('QDRV','I','UNO.D9','RQ.1','UNO.A2'); net('QNODE','V','RQ.2','Q1','UNO.A3'); net('QRET','I','UNO.D8','Q4')
+d={'configuration':'EXP-Rev6.1','nets':N,'parts':P,'holes':H,'board_jumpers':J,'external_leads':X,
    'not_on_board':'LCD SDA → Arduino A4, LCD SCL → Arduino A5 (직접). 탐침: Arduino A2에 선 하나 (고장 찾을 때만)'}
 pathlib.Path(__file__).with_name('wiring-Rev6.json').write_text(json.dumps(d,ensure_ascii=False,indent=1),encoding='utf8'); print('ok',len(P),'parts',len(J),'jumpers',len(X),'leads')

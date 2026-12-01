@@ -1,5 +1,5 @@
 {
- "configuration": "EXP-Rev6",
+ "configuration": "EXP-Rev6.1",
  "nets": {
   "5V": {
    "color": "P",
@@ -119,6 +119,29 @@
     "RV2a.2",
     "RV2b.1"
    ]
+  },
+  "QDRV": {
+   "color": "I",
+   "ends": [
+    "UNO.D9",
+    "RQ.1",
+    "UNO.A2"
+   ]
+  },
+  "QNODE": {
+   "color": "V",
+   "ends": [
+    "RQ.2",
+    "Q1",
+    "UNO.A3"
+   ]
+  },
+  "QRET": {
+   "color": "I",
+   "ends": [
+    "UNO.D8",
+    "Q4"
+   ]
   }
  },
  "parts": [
@@ -216,6 +239,11 @@
    "RT",
    "4.7 kΩ",
    "resistor"
+  ],
+  [
+   "RQ",
+   "330 Ω",
+   "resistor"
   ]
  ],
  "holes": {
@@ -277,7 +305,15 @@
   "DS.red": "B+15",
   "DS.black": "B-15",
   "LCD.VCC": "B+19",
-  "LCD.GND": "B-19"
+  "LCD.GND": "B-19",
+  "RQ.1": "c30",
+  "RQ.2": "c34",
+  "UNO.D9": "a30",
+  "UNO.A2": "b30",
+  "Q1": "a34",
+  "UNO.A3": "b34",
+  "UNO.D8": "a38",
+  "Q4": "b38"
  },
  "board_jumpers": [
   [
@@ -375,6 +411,30 @@
   [
    "LCD.GND",
    "B-19"
+  ],
+  [
+   "UNO.D9",
+   "a30"
+  ],
+  [
+   "UNO.A2",
+   "b30"
+  ],
+  [
+   "Q1",
+   "a34"
+  ],
+  [
+   "UNO.A3",
+   "b34"
+  ],
+  [
+   "UNO.D8",
+   "a38"
+  ],
+  [
+   "Q4",
+   "b38"
   ]
  ],
  "not_on_board": "LCD SDA → Arduino A4, LCD SCL → Arduino A5 (직접). 탐침: Arduino A2에 선 하나 (고장 찾을 때만)"

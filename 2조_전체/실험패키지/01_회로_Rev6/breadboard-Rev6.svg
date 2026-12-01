@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="984 0 724 910" width="1448" height="1820" font-family="'Noto Sans CJK KR',sans-serif">
-<rect x="984" y="0" width="724" height="910" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="558 0 1150 910" width="2300" height="1820" font-family="'Noto Sans CJK KR',sans-serif">
+<rect x="558" y="0" width="1150" height="910" fill="#ffffff"/>
 <rect x="110" y="178" width="1568" height="440" rx="14" fill="#f4f1e8" stroke="#c9c2ad" stroke-width="2"/>
 <rect x="120" y="390" width="1548" height="6" fill="#ddd6c1"/>
 <line x1="130" y1="188" x2="1658" y2="188" stroke="#d62728" stroke-width="2" opacity=".5"/>
@@ -1000,6 +1000,11 @@
 <circle cx="1134" cy="596" r="4.5" fill="#888"/>
 <circle cx="1134" cy="444" r="4.5" fill="#888"/>
 <text x="1148.0" y="520.0" font-size="12" fill="#5a3d00" text-anchor="middle" font-weight="700" transform="rotate(-90 1148.0 520.0)">RT 4.7 kΩ</text>
+<line x1="942" y1="324" x2="846" y2="324" stroke="#888" stroke-width="2.5"/>
+<rect x="881.0" y="318.0" width="26" height="12" rx="5" fill="#e3c493" stroke="#6b5a3a" transform="rotate(180.0 894.0 324.0)"/>
+<circle cx="942" cy="324" r="4.5" fill="#888"/>
+<circle cx="846" cy="324" r="4.5" fill="#888"/>
+<text x="836" y="328.0" font-size="12" fill="#5a3d00" text-anchor="end" font-weight="700">RQ 330 Ω</text>
 <path d="M1470 276 Q1458.0 271.68 1446 276" fill="none" stroke="#e67e22" stroke-width="4" stroke-linecap="round" opacity=".9"/>
 <circle cx="1470" cy="276" r="4" fill="#e67e22" stroke="#fff"/>
 <circle cx="1446" cy="276" r="4" fill="#e67e22" stroke="#fff"/>
@@ -1028,6 +1033,24 @@
 <circle cx="1566" cy="226" r="4" fill="#222222" stroke="#fff"/>
 <circle cx="1566" cy="570" r="4" fill="#222222" stroke="#fff"/>
 <circle cx="1549.1999999999998" cy="329.2" r="9" fill="#fff" stroke="#222222" stroke-width="1.5"/><text x="1549.1999999999998" y="333.2" font-size="10" fill="#222222" text-anchor="middle" font-weight="700">7</text>
+<polyline points="750,276 750,166 750,146 750,138" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="750" cy="276" r="5" fill="#e67e22" stroke="#fff"/>
+<text x="755" y="132" font-size="14" fill="#e67e22" text-anchor="start" font-weight="700" transform="rotate(-90 755 132)">Arduino D8</text>
+<polyline points="750,300 750,166 774,146 774,138" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="750" cy="300" r="5" fill="#e67e22" stroke="#fff"/>
+<text x="779" y="132" font-size="14" fill="#e67e22" text-anchor="start" font-weight="700" transform="rotate(-90 779 132)">사각 집게 Q4</text>
+<polyline points="846,276 846,166 846,146 846,138" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="846" cy="276" r="5" fill="#1f6fb2" stroke="#fff"/>
+<text x="851" y="132" font-size="14" fill="#1f6fb2" text-anchor="start" font-weight="700" transform="rotate(-90 851 132)">사각 집게 Q1</text>
+<polyline points="846,300 846,166 870,146 870,138" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="846" cy="300" r="5" fill="#1f6fb2" stroke="#fff"/>
+<text x="875" y="132" font-size="14" fill="#1f6fb2" text-anchor="start" font-weight="700" transform="rotate(-90 875 132)">Arduino A3</text>
+<polyline points="942,276 942,166 942,146 942,138" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="942" cy="276" r="5" fill="#e67e22" stroke="#fff"/>
+<text x="947" y="132" font-size="14" fill="#e67e22" text-anchor="start" font-weight="700" transform="rotate(-90 947 132)">Arduino D9</text>
+<polyline points="942,300 942,166 966,146 966,138" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="942" cy="300" r="5" fill="#e67e22" stroke="#fff"/>
+<text x="971" y="132" font-size="14" fill="#e67e22" text-anchor="start" font-weight="700" transform="rotate(-90 971 132)">Arduino A2</text>
 <polyline points="1206,276 1206,166 1206,146 1206,138" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-dasharray="7 4"/>
 <circle cx="1206" cy="276" r="5" fill="#1f6fb2" stroke="#fff"/>
 <text x="1211" y="132" font-size="14" fill="#1f6fb2" text-anchor="start" font-weight="700" transform="rotate(-90 1211 132)">사인 집게 E1</text>

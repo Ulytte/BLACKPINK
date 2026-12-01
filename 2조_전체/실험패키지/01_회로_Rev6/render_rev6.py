@@ -25,7 +25,7 @@ dm['board_jumpers']=[[n,mir(a),mir(b),c] for n,a,b,c in d['board_jumpers']]
 sv=board(dm)
 sv=sv.replace('<rect width="100%" height="100%" fill="#ffffff"/>','<rect width="100%" height="100%" fill="#ffffff"/>',1)
 # CROP: 쓰는 영역(보드 1~26행)만 확대
-xL=X0+(64-27-1)*P-30; xR=X0+62*P+70
+xL=X0+(64-41-1)*P-120; xR=X0+62*P+70
 sv=re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" viewBox="[^"]*" width="\d+" height="\d+"',
           f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{xL} 0 {xR-xL} 910" width="{int((xR-xL)*2)}" height="1820"',sv,count=1)
 sv=sv.replace('<rect width="100%" height="100%" fill="#ffffff"/>',f'<rect x="{xL}" y="0" width="{xR-xL}" height="910" fill="#ffffff"/>',1)
