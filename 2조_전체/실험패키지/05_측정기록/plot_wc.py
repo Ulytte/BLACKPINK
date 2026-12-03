@@ -27,5 +27,5 @@ ax.annotate(f'±3σ = ±{3*sig:.2f} Ω',(0.5,m50+3*sig),xytext=(-86,2),textcoord
 ax.set_xlim(0.36,0.64); ax.set_ylim(25.5,31.5); ax.set_xticks([0.4,0.5,0.6])
 ax.set_xlabel('W/C (물 ÷ 시멘트)',color=INK2,fontsize=10); ax.set_ylabel('측정 Z [Ω]',color=INK2,fontsize=10)
 ax.set_title('시멘트 페이스트: 물이 많을수록 Z가 올라간다',loc='left',fontsize=12,color=INK,fontweight='bold')
-fig.text(0.01,0.01,'사각파(q), 2026-12-03, 정수 120 g 고정, 170 ml 선, 물 넣고 10분. σ는 W/C 0.50 독립 배합 2회 차이로 추정. 온도 보정 없음.',fontsize=8,color=INK2)
+fig.text(0.01,0.01,'사각파(q), 2026-12-03, 정수 120 g 고정, 170 ml 선, 물 넣고 10분. σ는 W/C 0.50 독립 배합 2회 차이로 추정. 같은 날 같은 정수기 물.',fontsize=8,color=INK2)
 fig.tight_layout(rect=(0,0.04,1,1)); fig.savefig('측정그래프_WC.png',facecolor=SURF)
