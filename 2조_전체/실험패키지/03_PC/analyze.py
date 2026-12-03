@@ -23,7 +23,7 @@ from collections import defaultdict
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-JUDGE_DWC = 0.016   # 판정선: 단위수량 +20 kg/m³ ≈ W/C 0.50 → 0.516 (페이스트 기준, 추정)
+JUDGE_DWC = 0.057   # 판정선: 단위수량 ±20 kg/m³ (콘크리트 1 m³ 기준). 시멘트 350 kg/m³ 가정 → 20/350 ≈ W/C 0.057 (추정)
 MODES = ("SINE", "SQ", "CU")
 MODE_KO = {"SINE": "사인파", "SQ": "사각파", "CU": "구리 RC(비접촉)"}
 UNIT = {"SINE": "Ω", "SQ": "Ω", "CU": "Hz"}

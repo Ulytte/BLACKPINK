@@ -1,20 +1,23 @@
 # 2조 W/C 측정기 Rev5 시작
 # ---- 명령 (입력 후 Enter) ----
 # s          사인파 측정 (집게: E1·E4)
+# q          사각파 측정 (집게: Q1·Q4, 칩 필요 없음)
+# p          탐침: A2에 꽂은 선 끝의 DC·사인 진폭 (고장 찾기용)
 # c          구리테이프 비접촉 측정 (구리 집게 d2·d8, 결과 = 주파수 Hz)
 # t          온도 측정 (센서를 페이스트에 넣은 상태에서)
 # w          물 넣은 순간 표시 (경과 시간 기록 시작)
 # l 이름     시료 이름 (예: l W050-B1)
-# ref s      사인 기준 저장 (5번 측정)   ref c  구리 기준 저장
+# ref s / ref q / ref c   사인 / 사각 / 구리 기준 저장 (5번 측정)
 # sig 4.0    판정 σ[Ω] 직접 지정 (분석에서 구한 σ_배합)
-# alpha 0.02 온도계수   r1 329.5  기준저항 실측값
+# alpha 0.02 온도계수   r1 330 / rq 330  기준저항 (100Ω×3이면 rq 300)
 # info       설정 보기   reset  설정 초기화
 # 버튼: 짧게 = 측정(마지막 모드), 1.5초 이상 = 기준 저장
 #COLS MEAS,ms,label,mode,t_min,Z,T_C,Z20,zscore,judge
-#COLS REP,ms,label,mode,rep,Z,aux1,aux2,aux3  (SINE: 위상deg,Z_rms,Vd_amp / CU: Z=주파수Hz, 펄스수, 게이트ms)
-# 설정: alpha=0.0200 r1=330.00 sig=0.000 label=-
+#COLS REP,ms,label,mode,rep,Z,aux1,aux2,aux3  (SINE: 위상deg,Z_rms,Vd_amp / SQ: S9_V,S1_V,- / CU: Z=주파수Hz, 펄스수, 게이트ms)
+# 설정: alpha=0.0200 r1=330.00 rq=330.00 sig=0.000 label=-
 # 기준(사인) 없음
 # 기준(구리) 없음
+# 기준(사각) 없음
 # LCD 0x27
 >>> set alphaT 0
 >>> set R 100.4
