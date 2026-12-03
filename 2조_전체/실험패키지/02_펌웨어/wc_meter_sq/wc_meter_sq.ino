@@ -40,7 +40,7 @@ struct Rep { float z, s9v, s1v; const __FlashStringHelper *warn; };
 Settings S;
 
 char label[17] = "-";
-long waterMs = -1;                  // 물 넣은 시각 (w 명령), 측정 시각 10분 맞추기용
+long waterMs = -1;                  // 물 넣은 시각 (w 명령), 측정 결과에 경과 시간(분)을 남김
 bool lcdOK = false; uint8_t lcdAddr = 0;
 
 float band() { return S.slope * S.dwc; }
@@ -217,7 +217,7 @@ void help() {
   Serial.println(F("# cal 26.99 30.26        W/C 0.40·0.60의 Z로 기울기 계산"));
   Serial.println(F("# cal 26.99 30.26 0.4 0.6  (W/C를 직접 지정할 때)"));
   Serial.println(F("# slope 16.35 / dwc 0.057  기울기 [Ω/WC] / 판정선 [W/C] 직접 입력"));
-  Serial.println(F("# w              물 넣은 순간 표시 (10분 측정 타이머)"));
+  Serial.println(F("# w              물 넣은 순간 표시 (경과 시간 기록 시작)"));
   Serial.println(F("# l 이름         시료 이름 (예: l WC50-2)"));
   Serial.println(F("# rq 330         기준저항 [Ω]   info 설정 보기   reset 초기화"));
   Serial.println(F("#COLS MEAS,ms,label,SQ,t_min,Z,REF,dZ,BAND,dWC_est,judge"));
@@ -241,7 +241,7 @@ void handle(char *s) {
   else if (!strcmp(s, "slope") && arg) { S.slope = atof(arg); save(); info(); }
   else if (!strcmp(s, "dwc") && arg) { S.dwc = atof(arg); save(); info(); }
   else if (!strcmp(s, "rq") && arg) { S.rq = atof(arg); save(); info(); }
-  else if (!strcmp(s, "w")) { waterMs = millis(); head(F("WATER")); Serial.println(F("0")); lcdLine(0, "Water t=0 set"); lcdLine(1, "measure at 10:00"); }
+  else if (!strcmp(s, "w")) { waterMs = millis(); head(F("WATER")); Serial.println(F("0")); lcdLine(0, "Water t=0 set"); lcdLine(1, "timer started"); }
   else if (!strcmp(s, "l") && arg) { strncpy(label, arg, 16); label[16] = 0; for (char *p = label; *p; p++) if (*p == ',') *p = '_'; Serial.print(F("# label=")); Serial.println(label); lcdLine(1, label); }
   else if (!strcmp(s, "info")) info();
   else if (!strcmp(s, "reset")) { defaults(); save(); info(); }
