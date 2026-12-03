@@ -1,0 +1,9 @@
+{
+ "configuration": "SQ-Rev7",
+ "nets": 5,
+ "parts": 2,
+ "board_jumpers": 0,
+ "external_leads": 8,
+ "errors": [],
+ "scope": "연결(토폴로지)만 검사. 전기적 동작은 spice_from_wiring.py로 확인."
+}

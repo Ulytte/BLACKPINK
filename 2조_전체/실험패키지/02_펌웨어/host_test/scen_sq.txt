@@ -1,0 +1,30 @@
+set clip sq
+set R 28.03
+cmd m
+lcd
+press 2000
+lcd
+set R 28.55
+cmd m
+lcd
+set R 26.99
+cmd m
+lcd
+set R 30.26
+press 200
+lcd
+set R 1000
+cmd m
+set R 1e9
+cmd m
+lcd
+cmd cal 26.99 30.26
+cmd refset 28.03
+reboot
+cmd info
+set R 28.9
+cmd m
+lcd
+set R 29.1
+cmd m
+lcd

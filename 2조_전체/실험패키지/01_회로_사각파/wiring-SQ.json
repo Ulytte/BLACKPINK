@@ -1,0 +1,106 @@
+{
+ "configuration": "SQ-Rev7",
+ "nets": {
+  "QDRV": {
+   "color": "I",
+   "ends": [
+    "UNO.D9",
+    "RQ.1",
+    "UNO.A2"
+   ]
+  },
+  "QNODE": {
+   "color": "V",
+   "ends": [
+    "RQ.2",
+    "Q1",
+    "UNO.A3"
+   ]
+  },
+  "QRET": {
+   "color": "I",
+   "ends": [
+    "UNO.D8",
+    "Q4"
+   ]
+  },
+  "BTN": {
+   "color": "V",
+   "ends": [
+    "UNO.D7",
+    "SW.1"
+   ]
+  },
+  "GND": {
+   "color": "G",
+   "ends": [
+    "UNO.GND",
+    "SW.4"
+   ]
+  }
+ },
+ "parts": [
+  [
+   "RQ",
+   "330 Ω 1%",
+   "resistor"
+  ],
+  [
+   "SW",
+   "버튼",
+   "button"
+  ]
+ ],
+ "holes": {
+  "RQ.1": "c30",
+  "RQ.2": "c34",
+  "SW.1": "e40",
+  "SW.2": "e42",
+  "SW.3": "f40",
+  "SW.4": "f42",
+  "UNO.D9": "a30",
+  "UNO.A2": "b30",
+  "Q1": "a34",
+  "UNO.A3": "b34",
+  "UNO.D8": "a38",
+  "Q4": "b38",
+  "UNO.D7": "a40",
+  "UNO.GND": "j42"
+ },
+ "board_jumpers": [],
+ "external_leads": [
+  [
+   "UNO.D9",
+   "a30"
+  ],
+  [
+   "UNO.A2",
+   "b30"
+  ],
+  [
+   "Q1",
+   "a34"
+  ],
+  [
+   "UNO.A3",
+   "b34"
+  ],
+  [
+   "UNO.D8",
+   "a38"
+  ],
+  [
+   "Q4",
+   "b38"
+  ],
+  [
+   "UNO.D7",
+   "a40"
+  ],
+  [
+   "UNO.GND",
+   "j42"
+  ]
+ ],
+ "not_on_board": "LCD: VCC → Arduino 5V, GND → Arduino GND, SDA → A4, SCL → A5 (모두 Arduino에 직접). 집게: Q1 → 와셔 E1 볼트, Q4 → 와셔 E4 볼트"
+}
