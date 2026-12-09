@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 860" width="1500" height="860" font-family="'Noto Sans CJK KR',sans-serif">
+<rect x="60" y="120" width="250" height="560" rx="14" fill="#eaf2fb" stroke="#1f6fb2" stroke-width="3"/>
+<text x="185" y="160" font-size="26" fill="#17324d" text-anchor="middle" font-weight="700">Arduino Uno</text>
+<polyline points="310,230 340,230" fill="none" stroke="#222" stroke-width="3" />
+<text x="296" y="237" font-size="20" fill="#17324d" text-anchor="end" font-weight="700">D9</text>
+<text x="80" y="237" font-size="15" fill="#666" text-anchor="start" font-weight="400">출력 +/−</text>
+<polyline points="310,300 340,300" fill="none" stroke="#222" stroke-width="3" />
+<text x="296" y="307" font-size="20" fill="#17324d" text-anchor="end" font-weight="700">A2</text>
+<text x="80" y="307" font-size="15" fill="#666" text-anchor="start" font-weight="400">입력</text>
+<polyline points="310,370 340,370" fill="none" stroke="#222" stroke-width="3" />
+<text x="296" y="377" font-size="20" fill="#17324d" text-anchor="end" font-weight="700">A3</text>
+<text x="80" y="377" font-size="15" fill="#666" text-anchor="start" font-weight="400">입력</text>
+<polyline points="310,440 340,440" fill="none" stroke="#222" stroke-width="3" />
+<text x="296" y="447" font-size="20" fill="#17324d" text-anchor="end" font-weight="700">D8</text>
+<text x="80" y="447" font-size="15" fill="#666" text-anchor="start" font-weight="400">출력 −/+</text>
+<polyline points="310,600 340,600" fill="none" stroke="#222" stroke-width="3" />
+<text x="296" y="607" font-size="20" fill="#17324d" text-anchor="end" font-weight="700">A4 · A5</text>
+<text x="80" y="607" font-size="15" fill="#666" text-anchor="start" font-weight="400">I2C (LCD)</text>
+<polyline points="340,230 420,230" fill="none" stroke="#e67e22" stroke-width="3" />
+<circle cx="420" cy="230" r="6" fill="#e67e22"/>
+<polyline points="340,300 420,300 420,230" fill="none" stroke="#1f6fb2" stroke-width="3" />
+<polyline points="420,230 428.3333333333333,216 445.0,244 461.6666666666667,216 478.3333333333333,244 495.0,216 511.6666666666667,244 528.3333333333334,216 545.0,244 561.6666666666667,216 578.3333333333334,244 595.0,216 611.6666666666667,244 620,230" fill="none" stroke="#e67e22" stroke-width="3" />
+<text x="520.0" y="204" font-size="20" fill="#e67e22" text-anchor="middle" font-weight="700">RQ 330 Ω (1%)</text>
+<text x="520.0" y="274" font-size="16" fill="#555" text-anchor="middle" font-weight="400">기준 저항</text>
+<polyline points="620,230 720,230" fill="none" stroke="#e67e22" stroke-width="3" />
+<circle cx="720" cy="230" r="6" fill="#1f6fb2"/>
+<polyline points="340,370 720,370 720,230" fill="none" stroke="#1f6fb2" stroke-width="3" />
+<polyline points="720,230 800,230 800,360 816,360" fill="none" stroke="#e67e22" stroke-width="3" />
+<text x="822" y="340" font-size="16" fill="#555" text-anchor="end" font-weight="400">집게 Q1</text>
+<rect x="880" y="150" width="300" height="380" rx="10" fill="#f3efe4" stroke="#8a7f62" stroke-width="3"/>
+<rect x="882" y="270" width="296" height="258" fill="#cfc6b0" opacity=".7"/>
+<text x="1030" y="180" font-size="17" fill="#5a4d2c" text-anchor="middle" font-weight="700">PET 용기 67 × 67 × 100 mm</text>
+<text x="1030" y="515" font-size="16" fill="#5a4d2c" text-anchor="middle" font-weight="400">시멘트 페이스트 (충전 약 50 mm)</text>
+<rect x="876" y="150" width="8" height="380" fill="#8a7f62"/><rect x="1176" y="150" width="8" height="380" fill="#8a7f62"/>
+<rect x="834" y="355.0" width="77" height="10" fill="#b8c1ca" stroke="#4b5560" stroke-width="1"/>
+<rect x="884" y="300.0" width="6" height="120" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="890" y="320.0" width="6" height="80" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="896" y="338.0" width="5" height="44" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="901" y="346.0" width="10" height="28" fill="#6b7682" stroke="#4b5560" stroke-width="1"/>
+<rect x="870" y="300.0" width="6" height="120" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="865" y="338.0" width="5" height="44" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="851" y="345.0" width="14" height="30" fill="#6b7682" stroke="#4b5560" stroke-width="1"/>
+<path d="M840 355 L816 347 L816 373 L840 365" stroke="#e67e22" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="1149" y="355.0" width="77" height="10" fill="#b8c1ca" stroke="#4b5560" stroke-width="1"/>
+<rect x="1170" y="300.0" width="6" height="120" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="1164" y="320.0" width="6" height="80" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="1159" y="338.0" width="5" height="44" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="1149" y="346.0" width="10" height="28" fill="#6b7682" stroke="#4b5560" stroke-width="1"/>
+<rect x="1184" y="300.0" width="6" height="120" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="1190" y="338.0" width="5" height="44" fill="#9aa6b2" stroke="#4b5560" stroke-width="1"/>
+<rect x="1195" y="345.0" width="14" height="30" fill="#6b7682" stroke="#4b5560" stroke-width="1"/>
+<path d="M1220 355 L1244 347 L1244 373 L1220 365" stroke="#e67e22" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="892" y="445" font-size="18" fill="#222" text-anchor="start" font-weight="700">E1</text>
+<text x="1168" y="445" font-size="18" fill="#222" text-anchor="end" font-weight="700">E4</text>
+<text x="892" y="470" font-size="14" fill="#555" text-anchor="start" font-weight="400">SUS 와셔 M12</text>
+<text x="1168" y="470" font-size="14" fill="#555" text-anchor="end" font-weight="400">SUS 와셔 M12</text>
+<polyline points="925,360 933.75,346 951.25,374 968.75,346 986.25,374 1003.75,346 1021.25,374 1038.75,346 1056.25,374 1073.75,346 1091.25,374 1108.75,346 1126.25,374 1135,360" fill="none" stroke="#7a5c12" stroke-width="3" />
+<text x="1030.0" y="334" font-size="20" fill="#7a5c12" text-anchor="middle" font-weight="700">페이스트 Z</text>
+<text x="1030.0" y="404" font-size="16" fill="#555" text-anchor="middle" font-weight="400">측정 대상 (약 27~30 Ω)</text>
+<polyline points="911,360 925,360" fill="none" stroke="#7a5c12" stroke-width="3" />
+<polyline points="1135,360 1149,360" fill="none" stroke="#7a5c12" stroke-width="3" />
+<polyline points="1244,360 1260,360 1260,600" fill="none" stroke="#e67e22" stroke-width="3" />
+<polyline points="1260,600 1260,640 400,640 400,440 340,440" fill="none" stroke="#e67e22" stroke-width="3" />
+<text x="1268" y="345" font-size="16" fill="#555" text-anchor="start" font-weight="400">집게 Q4</text>
+<text x="1030" y="560" font-size="14" fill="#555" text-anchor="middle" font-weight="400">볼트 M4 · 집게는 용기 밖 볼트 끝에 연결</text>
+<rect x="440" y="700" width="330" height="110" rx="10" fill="#e8f5e9" stroke="#2e8b57" stroke-width="3"/>
+<text x="605" y="740" font-size="20" fill="#1b5e20" text-anchor="middle" font-weight="700">I2C LCD 16 × 2</text>
+<text x="605" y="772" font-size="18" fill="#1b5e20" text-anchor="middle" font-weight="400">Z 28.55 R 28.03</text>
+<text x="605" y="798" font-size="18" fill="#1b5e20" text-anchor="middle" font-weight="400">NORMAL  WC+0.03</text>
+<polyline points="340,600 380,600 380,755 440,755" fill="none" stroke="#1f6fb2" stroke-width="3" />
+<text x="392" y="690" font-size="14" fill="#555" text-anchor="start" font-weight="400">SDA·SCL, 5V·GND</text>
+<text x="60" y="60" font-size="30" fill="#17324d" text-anchor="start" font-weight="700">W/C 판별기 회로도 — 사각파 전용 (Rev 7b, 버튼 없음)</text>
+<text x="60" y="95" font-size="18" fill="#555" text-anchor="start" font-weight="400">칩 없음 · 부품: Arduino, 저항 1개, 와셔 전극 2개, LCD · 2초마다 자동 측정</text>
+<text x="820" y="700" font-size="17" fill="#e67e22" text-anchor="start" font-weight="700">D9·D8</text>
+<text x="900" y="700" font-size="17" fill="#333" text-anchor="start" font-weight="400">500 µs마다 극성을 바꿔 1 kHz 사각파 전류를 흘림 (평균 전류 0)</text>
+<text x="820" y="734" font-size="17" fill="#1f6fb2" text-anchor="start" font-weight="700">A2·A3</text>
+<text x="900" y="734" font-size="17" fill="#333" text-anchor="start" font-weight="400">극성 전환 150 µs 뒤 두 점 전압을 읽고 200주기 평균</text>
+<text x="820" y="768" font-size="17" fill="#17324d" text-anchor="start" font-weight="700">계산</text>
+<text x="900" y="768" font-size="17" fill="#333" text-anchor="start" font-weight="400">Z = RQ · (S9 + S1) / (S9 − S1),  3회 중앙값</text>
+<text x="820" y="802" font-size="17" fill="#17324d" text-anchor="start" font-weight="700">판정</text>
+<text x="900" y="802" font-size="17" fill="#333" text-anchor="start" font-weight="400">|ΔZ| ≤ 0.93 Ω → NORMAL, 위 HIGH W! (물 많음), 아래 LOW W!</text>
+</svg>
