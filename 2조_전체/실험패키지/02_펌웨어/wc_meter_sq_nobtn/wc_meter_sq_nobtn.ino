@@ -1,5 +1,5 @@
 // =====================================================================
-//  wc_meter_sq_nobtn.ino — 2조 W/C 판별기 (Rev 7b: 사각파 전용, 버튼 없음, 2초마다 자동 측정)
+//  wc_meter_sq_nobtn.ino — 2조 W/C 판별기 (Rev 7b: 사각파 전용, 버튼 없음, 시리얼 q로 측정)
 //  Arduino Uno. 추가 라이브러리 필요 없음 (Wire, EEPROM은 기본 포함)
 //
 //  핀
@@ -26,7 +26,7 @@ const uint8_t  REPS      = 3;       // 1회 측정 = 3번 반복의 중앙값
 const uint8_t  REF_N     = 5;       // 기준 저장 시 측정 세트 수
 const uint8_t  PIN_DRV = 9, PIN_RET = 8;
 const unsigned long AUTO_MS = 2000;  // 자동 측정 간격 [ms]
-bool autoOn = true;                  // 'a' 명령으로 켜고 끔
+bool autoOn = false;                 // 기본은 q 입력할 때만 측정. 'a'로 2초 자동 측정 켜고 끔
 
 // ---------------- 설정 (EEPROM 저장) ----------------
 struct Settings {
@@ -213,7 +213,7 @@ void info() {
 
 void help() {
   Serial.println(F("# ---- 명령 (입력 후 Enter) ----"));
-  Serial.println(F("# m              지금 한 번 측정 + 판정"));
+  Serial.println(F("# q              측정 + 판정 (m도 같음)"));
   Serial.println(F("# a              자동 측정(2초마다) 켜기/끄기"));
   Serial.println(F("# ref            지금 용기의 시료를 기준으로 저장 (5세트 평균)"));
   Serial.println(F("# refset 28.03   기준값 직접 입력 [Ω]"));
@@ -246,7 +246,7 @@ void handle(char *s) {
   else if (!strcmp(s, "rq") && arg) { S.rq = atof(arg); save(); info(); }
   else if (!strcmp(s, "w")) { waterMs = millis(); head(F("WATER")); Serial.println(F("0")); lcdLine(0, "Water t=0 set"); lcdLine(1, "timer started"); }
   else if (!strcmp(s, "l") && arg) { strncpy(label, arg, 16); label[16] = 0; for (char *p = label; *p; p++) if (*p == ',') *p = '_'; Serial.print(F("# label=")); Serial.println(label); lcdLine(1, label); }
-  else if (!strcmp(s, "a")) { autoOn = !autoOn; Serial.print(F("# auto=")); Serial.println(autoOn ? F("on") : F("off")); lcdLine(0, autoOn ? "AUTO on" : "AUTO off"); lcdLine(1, autoOn ? "every 2 s" : "PC: m = measure"); }
+  else if (!strcmp(s, "a")) { autoOn = !autoOn; Serial.print(F("# auto=")); Serial.println(autoOn ? F("on") : F("off")); lcdLine(0, autoOn ? "AUTO on" : "AUTO off"); lcdLine(1, autoOn ? "every 2 s" : "PC: q = measure"); }
   else if (!strcmp(s, "info")) info();
   else if (!strcmp(s, "reset")) { defaults(); save(); info(); }
   else if (!strcmp(s, "h") || !strcmp(s, "help")) help();
@@ -261,7 +261,7 @@ void setup() {
   Wire.begin();
   lcdInit();
   lcdLine(0, "2jo W/C meter SQ");
-  if (isnan(S.ref)) lcdLine(1, "PC: ref = REF");
+  if (isnan(S.ref)) lcdLine(1, "q=meas ref=REF");
   else { char l[17], a[9]; dtostrf(S.ref, 5, 2, a); snprintf(l, 17, "REF %s ready", a); lcdLine(1, l); }
   Serial.println(F("# 2조 W/C 판별기 Rev7b (사각파 전용, 버튼 없음) 시작"));
   help(); info();

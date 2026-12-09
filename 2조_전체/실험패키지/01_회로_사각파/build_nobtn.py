@@ -16,5 +16,5 @@ run('validate_sq.py',[("'wiring-SQ.json'","'wiring-SQ-nobtn.json'"),("'validatio
 run('render_sq.py',[("'wiring-SQ.json'","'wiring-SQ-nobtn.json'"),("'breadboard-SQ.svg'","'breadboard-SQ-nobtn.svg'"),
     ("('#222','GND'),('#1f6fb2','측정(A2·A3)·버튼')","('#1f6fb2','측정(A2·A3)')"),(" · 검은 사각 = 버튼(대각선 두 다리만 사용)","")])
 run('schematic_sq.py',[("'schematic-SQ.svg'","'schematic-SQ-nobtn.svg'"),("('D7','버튼 입력',520),",""),
-    ("사각파 전용 (Rev 7)","사각파 전용 (Rev 7b, 버튼 없음)"),("와셔 전극 2개, 버튼, LCD","와셔 전극 2개, LCD · 2초마다 자동 측정")],
+    ("사각파 전용 (Rev 7)","사각파 전용 (Rev 7b, 버튼 없음)"),("와셔 전극 2개, 버튼, LCD","와셔 전극 2개, LCD · PC에서 q 입력 시 측정")],
     drop=("L((340,520),(470,520)","L((470,505),(530,495))","L((535,520),(580,520)","짧게: 측정 · 1.5초"))
