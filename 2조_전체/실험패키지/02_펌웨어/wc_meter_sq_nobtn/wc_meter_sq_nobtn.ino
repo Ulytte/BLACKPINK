@@ -43,7 +43,7 @@ Settings S;
 
 char label[17] = "-";
 long waterMs = -1;                  // 물 넣은 시각 (w 명령), 측정 결과에 경과 시간(분)을 남김
-bool lcdOK = false; uint8_t lcdAddr = 0;
+bool lcdOK = false, lcdBad = false; uint8_t lcdAddr = 0;
 
 float band() { return S.slope * S.dwc; }
 
@@ -259,11 +259,21 @@ void setup() {
   Serial.println(F("# boot ok (LCD 찾는 중...)"));   // LCD 배선이 틀려도 이 줄은 먼저 뜸
   pinMode(PIN_DRV, INPUT); pinMode(PIN_RET, INPUT);     // 측정할 때만 출력
   load();
-  Wire.begin();
+  // I2C 선 검사: SDA(A4)·SCL(A5)이 LOW로 붙어 있으면 Wire가 멈추므로 LCD를 건너뜀
+  pinMode(A4, INPUT_PULLUP); pinMode(A5, INPUT_PULLUP); delay(5);
+  bool sdaHi = digitalRead(A4), sclHi = digitalRead(A5);
+  if (!sdaHi || !sclHi) {
+    Serial.print(F("# I2C 선 이상: "));
+    if (!sdaHi) Serial.print(F("SDA(A4) LOW "));
+    if (!sclHi) Serial.print(F("SCL(A5) LOW "));
+    Serial.println(F("→ LCD 건너뜀. LCD 선(SDA→A4, SCL→A5, VCC→5V, GND→GND) 확인"));
+    lcdBad = true;
+  }
+  if (!lcdBad) Wire.begin();
 #if defined(WIRE_HAS_TIMEOUT)
   Wire.setWireTimeout(25000, true);                    // LCD 선이 잘못돼도 멈추지 않게
 #endif
-  lcdInit();
+  if (!lcdBad) lcdInit();
   Serial.println(lcdOK ? F("# LCD ok") : F("# LCD 없음 (SDA→A4, SCL→A5, 5V, GND 확인) - 측정은 시리얼로 계속 가능"));
   lcdLine(0, "2jo W/C meter SQ");
   if (isnan(S.ref)) lcdLine(1, "q=meas ref=REF");
