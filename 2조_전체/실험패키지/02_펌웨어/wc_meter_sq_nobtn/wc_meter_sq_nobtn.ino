@@ -256,10 +256,15 @@ void handle(char *s) {
 // =====================================================================
 void setup() {
   Serial.begin(115200);
+  Serial.println(F("# boot ok (LCD 찾는 중...)"));   // LCD 배선이 틀려도 이 줄은 먼저 뜸
   pinMode(PIN_DRV, INPUT); pinMode(PIN_RET, INPUT);     // 측정할 때만 출력
   load();
   Wire.begin();
+#if defined(WIRE_HAS_TIMEOUT)
+  Wire.setWireTimeout(25000, true);                    // LCD 선이 잘못돼도 멈추지 않게
+#endif
   lcdInit();
+  Serial.println(lcdOK ? F("# LCD ok") : F("# LCD 없음 (SDA→A4, SCL→A5, 5V, GND 확인) - 측정은 시리얼로 계속 가능"));
   lcdLine(0, "2jo W/C meter SQ");
   if (isnan(S.ref)) lcdLine(1, "q=meas ref=REF");
   else { char l[17], a[9]; dtostrf(S.ref, 5, 2, a); snprintf(l, 17, "REF %s ready", a); lcdLine(1, l); }
